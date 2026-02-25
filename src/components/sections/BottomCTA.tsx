@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Phone } from 'lucide-react';
+import DotGrid from '../ui/DotGrid';
 
 const BottomCTA = () => {
     return (
-        <section className="py-24 bg-slate-50 px-6">
+        <section className="py-16 px-6 relative overflow-hidden">
+            {/* Decorative dot grids */}
+            <DotGrid cols={7} rows={5} className="absolute top-6 left-6" />
+            <DotGrid cols={6} rows={4} className="absolute bottom-6 right-6" />
             <motion.div
                 initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}

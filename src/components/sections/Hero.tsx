@@ -13,7 +13,7 @@ const variants = {
 
 const Hero = () => {
     return (
-        <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center bg-slate-50 overflow-hidden px-6">
+        <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center overflow-hidden px-6">
             {/* Interactive network canvas */}
             <NetworkCanvas />
 

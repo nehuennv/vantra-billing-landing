@@ -10,7 +10,7 @@
 1. Navbar (fijo)
 2. Hero
 3. TrustMarquee
-4. ServicesBento
+4. SolutionsShowcase
 5. Metrics
 6. BottomCTA
 ```
@@ -70,36 +70,29 @@
 
 ---
 
-## 4. ServicesBento (Grilla de Servicios)
+## 4. SolutionsShowcase (Filas Alternadas Z-Pattern)
 
-**Layout:** Bento Grid de **3 columnas × 2 filas** (6 celdas totales).
+**Layout:** Filas de ancho completo (100%), cada fila dividida en **50% copy + 50% visual abstracto**. Las filas de índice impar invierten el orden (`md:flex-row-reverse`) para crear el patrón Z visual.
 
 | Elemento | Copy |
 |---|---|
-| Etiqueta | PORTAFOLIO |
-| Headline (h2) | Nuestras Soluciones Enterprise |
+| Etiqueta | NUESTRAS SOLUCIONES |
+| Headline (h2) | Infraestructura que impulsa tu operación |
 
-### Tarjetas
+### Filas de Servicios
 
-| # | Icono | Etiqueta | Título | Descripción | Link | Span |
+| # | Icono | Etiqueta | Título | Descripción | Bullets | Link |
 |---|---|---|---|---|---|---|
-| 1 | 📶 Wifi | CONECTIVIDAD | Internet Dedicado Simétrico | Enlace FTTO con SLA 99.9%, ancho de banda garantizado y soporte técnico 24/7. Ideal para operaciones críticas que no toleran interrupciones. | `/conectividad` | **2 cols** |
-| 2 | ☁️ Cloud | CLOUD | Huawei Cloud — primera nube con presencia en LATAM | Menor latencia garantizada, facturación local en ARS, VMs, contenedores e Inteligencia Artificial. Precios más competitivos de Argentina. | `/cloud` | **1 col** (dark) |
-| 3 | 📞 PhoneCall | COMUNICACIONES | Central Virtual & Call Center | Plataforma VitalPBX con IVR, colas de llamadas, grabación exportable y paneles de métricas en tiempo real. Sin equipos físicos. | `/comunicaciones` | **1 col** |
-| 4 | 🖥 Server | INFRAESTRUCTURA | Data Center & Redes | Centros de datos virtuales, despliegue de redes físicas y obras civiles para telecomunicaciones empresariales. | `/contacto` | **2 cols** |
+| 1 | 📶 Wifi | CONECTIVIDAD | Internet Dedicado Simétrico | Enlace de fibra óptica dedicada con tecnología Active Ethernet, diseñado para operaciones críticas que exigen disponibilidad absoluta y rendimiento constante. | Enlace FTTO Simétrico · SLA 99.9% Garantizado · Soporte proactivo 24/7 | `/conectividad` |
+| 2 | ☁️ Cloud | CLOUD | Huawei Cloud — Partnership Estratégico | La primera nube con presencia física en Latinoamérica. Escalabilidad inmediata, precios competitivos y facturación local para empresas argentinas. | Menor latencia de LATAM · Facturación local en ARS · Máquinas Virtuales e IA | `/cloud` |
+| 3 | 📞 PhoneCall | COMUNICACIONES | Central Virtual & Call Center | Plataforma VitalPBX con operadora automática, colas inteligentes y analíticas avanzadas. Elimina la dependencia de hardware físico. | Central VitalPBX · Grabación y métricas en tiempo real · Cero hardware físico | `/comunicaciones` |
+| 4 | 🖥 Server | INFRAESTRUCTURA | Data Center & Redes | Diseño, despliegue y operación de infraestructura física y virtual para telecomunicaciones empresariales de alta exigencia. | Tendido de fibra óptica · Data Centers virtuales · Obras civiles y CCTV | `/contacto` |
 
-> [!NOTE]
-> **Validación matemática del grid:**
-> - Fila 1: Conectividad (2 cols) + Cloud (1 col) = **3 cols** ✅
-> - Fila 2: Comunicaciones (1 col) + Infraestructura (2 cols) = **3 cols** ✅
-> - Total: **4 tarjetas = 6 celdas** ✅
+Cada fila tiene:
+- **Lado texto:** Etiqueta, título, párrafo, 3 bullets con icono `CheckCircle2` en `text-brand`, y botón "Conocer más" (outline, rounded-full)
+- **Lado visual:** Contenedor `aspect-square md:aspect-[4/3]`, fondo `bg-slate-50`, borde `rounded-[2rem]`, icono grande (64px) centrado en círculo blanco con `shadow-2xl shadow-brand/10` y glow de fondo `bg-brand/5`
 
-Todas las tarjetas tienen un link **"Conocer más →"** al pie.
-
-> [!CAUTION]
-> **ELIMINADO:** La tarjeta de "Software" ha sido removida. GlobalTech es un ISP y proveedor de Infraestructura/Cloud, **NO** una software factory. No inventar servicios que la empresa no ofrece.
-
-**Propósito:** Vitrina de servicios de un vistazo. La grilla Bento prioriza visualmente Conectividad (2 cols arriba) e Infraestructura (2 cols abajo), con Cloud destacado en modo dark. El CTA en cada tarjeta permite profundizar sin salir del flujo mental.
+**Propósito:** Dar espacio completo a cada unidad de negocio para explicar su profundidad técnica. El patrón Z guía la mirada de forma natural, los bullets consolidan la propuesta técnica, y el visual abstracto mantiene la estética premium sin necesidad de fotografías.
 
 ---
 
