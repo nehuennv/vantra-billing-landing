@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Zap } from 'lucide-react';
 import NetworkCanvas from '../ui/NetworkCanvas';
+import { Badge } from '../ui/Badge';
 
 const variants = {
     hidden: { opacity: 0, y: 24 },
@@ -17,48 +18,43 @@ const Hero = () => {
             {/* Interactive network canvas */}
             <NetworkCanvas />
 
+            {/* Cielo Celeste de Alta Intensidad */}
+            <div className="absolute top-[-30%] right-[-15%] w-[1000px] h-[1000px] bg-blue-400/20 blur-[120px] rounded-full pointer-events-none" />
+
 
             {/* Badge */}
-            <motion.span
-                custom={0}
-                initial="hidden"
-                animate="visible"
-                variants={variants}
-                className="relative inline-flex items-center gap-2 rounded-full bg-white text-brand px-5 py-1.5 text-sm font-semibold mb-6 ring-1 ring-brand/25 shadow-sm"
-            >
+            <Badge delay={0.3} className="mb-6 ring-slate-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
                 <Zap size={14} />
-                Infraestructura Enterprise · Más de 26 años
-            </motion.span>
+                Infraestructura Enterprise
+            </Badge>
 
             {/* Headline */}
             <motion.h1
-                custom={0.1}
+                custom={0.4} // Increased by 0.3s
                 initial="hidden"
                 animate="visible"
                 variants={variants}
-                className="relative font-display font-bold tracking-tight text-slate-900 text-5xl md:text-7xl leading-[1.08] max-w-4xl"
+                className="relative font-display font-bold tracking-tight text-slate-900 text-6xl md:text-[5.5rem] leading-[1.05] max-w-4xl"
             >
-                La Red que mueve a la{' '}
-                <span className="text-brand">Empresa</span>{' '}
-                del futuro
+                El núcleo de{' '}
+                <span className="bg-gradient-to-r from-brand to-brand-dark bg-clip-text text-transparent">tu operación digital.</span>
             </motion.h1>
 
             {/* Paragraph */}
             <motion.p
-                custom={0.2}
+                custom={0.5} // Increased by 0.3s
                 initial="hidden"
                 animate="visible"
                 variants={variants}
                 className="relative mt-6 text-slate-500 text-lg md:text-xl max-w-2xl leading-relaxed"
             >
-                Soluciones de conectividad, cloud e infraestructura diseñadas para empresas
-                que no pueden permitirse interrupciones.{' '}
-                <span className="text-slate-700 font-medium">Disponibilidad 99.9% garantizada.</span>
+                Diseñamos y operamos <span className="font-semibold text-slate-700">redes de fibra corporativa</span> y <span className="font-semibold text-slate-700">ecosistemas cloud</span>.{' '}
+                <span className="font-semibold text-slate-700">Ingeniería sólida</span> para que la tecnología acompañe tu crecimiento <span className="font-semibold text-slate-700">sin cuellos de botella</span>.
             </motion.p>
 
             {/* CTAs */}
             <motion.div
-                custom={0.3}
+                custom={0.6} // Increased by 0.3s
                 initial="hidden"
                 animate="visible"
                 variants={variants}
@@ -66,14 +62,14 @@ const Hero = () => {
             >
                 <a
                     href="/contacto"
-                    className="inline-flex items-center gap-2 bg-brand text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-brand/30 hover:bg-brand-dark transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/40"
+                    className="group inline-flex items-center gap-2 bg-brand text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-brand/30 hover:bg-brand-dark transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/40"
                 >
-                    Solicitar Cotización
-                    <ArrowRight size={18} />
+                    Agendar Asesoría
+                    <ArrowRight size={18} className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
                 </a>
                 <a
                     href="/conectividad"
-                    className="inline-flex items-center gap-2 bg-white text-slate-900 font-semibold px-7 py-3.5 rounded-full border border-slate-200 hover:bg-slate-100 transition-all duration-300"
+                    className="inline-flex items-center gap-2 bg-white text-slate-900 font-semibold px-7 py-3.5 rounded-full border border-slate-200 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
                     Ver Soluciones
                 </a>

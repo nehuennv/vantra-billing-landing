@@ -1,6 +1,8 @@
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Wifi, Cloud, PhoneCall, Server, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import DotGrid from '../ui/DotGrid';
+import { Badge } from '../ui/Badge';
 
 /* ═══════════════════════════════════════════════════════════════════════
    AMBIENT VISUAL ILLUSTRATIONS
@@ -19,134 +21,109 @@ const float = (y: number, dur: number, delay = 0) => ({
     transition: { duration: dur, repeat: Infinity, ease: 'easeInOut' as const, delay },
 });
 
-/** ── 1. Conectividad: Router Dashboard + Signal Arcs ─────────────────
- *  A router device at the base, thick WiFi arcs pulsing above it,
- *  bandwidth bars, and data flow paths. Matches the structural
- *  weight of Cloud/Comms/Infra visuals.
+/** ── 1. Conectividad: Abstract Energy Flow & Nodes ─────────────────
+ *  A cleaner, more abstract representation of connectivity.
+ *  Uses sweeping energy lines and floating data nodes that orbit
+ *  the central icon instead of clashing with it.
  */
 const ConnectivityVisual = () => {
-    const speedBars = [
-        { label: 'Download', width: '85%', delay: 0 },
-        { label: 'Upload', width: '72%', delay: 0.3 },
-        { label: 'Latency', width: '45%', delay: 0.6 },
-        { label: 'Uptime', width: '95%', delay: 0.9 },
-    ];
-
+    // We'll create a few sweeping SVG curved paths and some floating "data dots"
     return (
-        <div className="absolute inset-0">
-            {/* Background glow */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 rounded-full bg-sky-400/[0.06] blur-3xl" />
+        <div className="absolute inset-0 flex items-center justify-center">
+            {/* Ambient Background Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] rounded-full bg-sky-500/[0.08] blur-[80px]" />
 
-            {/* WiFi Signal Arcs (SVG) — thick, visible, pulsing */}
+            {/* Orbital Rings representing coverage/range */}
+            {[1, 2, 3].map((ring) => (
+                <div
+                    key={`ring-${ring}`}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/10"
+                    style={{
+                        width: `${ring * 35}%`,
+                        height: `${ring * 35}%`,
+                    }}
+                />
+            ))}
+
+            {/* Abstract Energy Waves (SVG Paths crossing the background) */}
             <svg
-                className="absolute top-[25%] left-1/2 -translate-x-1/2"
-                width="220"
-                height="120"
-                viewBox="0 0 220 120"
+                className="absolute inset-0 w-full h-full"
+                viewBox="0 0 400 300"
+                preserveAspectRatio="none"
                 fill="none"
             >
-                {[0, 1, 2].map((i) => (
-                    <motion.path
-                        key={i}
-                        d={`M ${65 - i * 25} ${100 - i * 5} A ${45 + i * 25} ${45 + i * 25} 0 0 1 ${155 + i * 25} ${100 - i * 5}`}
-                        stroke="#0ea5e9"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        fill="none"
-                        animate={{
-                            opacity: [0.1, 0.45, 0.1],
-                            strokeWidth: [2, 3.5, 2],
-                        }}
-                        transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                            delay: i * 0.4,
-                        }}
-                    />
-                ))}
+                <defs>
+                    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="rgba(14, 165, 233, 0)" />
+                        <stop offset="50%" stopColor="rgba(14, 165, 233, 0.4)" />
+                        <stop offset="100%" stopColor="rgba(14, 165, 233, 0)" />
+                    </linearGradient>
+                </defs>
+                {/* Wave 1 (Top left to bottom right emphasis) */}
+                <motion.path
+                    d="M-50,100 C150,50 250,250 450,200"
+                    stroke="url(#waveGrad)"
+                    strokeWidth="2"
+                    fill="none"
+                    animate={{
+                        d: [
+                            "M-50,100 C150,50 250,250 450,200",
+                            "M-50,120 C180,20 220,280 450,180",
+                            "M-50,100 C150,50 250,250 450,200"
+                        ]
+                    }}
+                    transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                />
+                {/* Wave 2 (Bottom left to top right emphasis) */}
+                <motion.path
+                    d="M-50,250 C100,280 300,50 450,80"
+                    stroke="url(#waveGrad)"
+                    strokeWidth="1.5"
+                    fill="none"
+                    animate={{
+                        d: [
+                            "M-50,250 C100,280 300,50 450,80",
+                            "M-50,230 C150,290 250,30 450,100",
+                            "M-50,250 C100,280 300,50 450,80"
+                        ]
+                    }}
+                    transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                />
             </svg>
 
-            {/* Speed/Bandwidth indicator bars */}
-            <div className="absolute right-[8%] top-[15%] w-[35%] flex flex-col gap-2.5">
-                {speedBars.map((bar, i) => (
-                    <motion.div
-                        key={i}
-                        className="rounded-lg border border-sky-400/10 bg-sky-950/[0.03] px-2.5 py-1.5 flex items-center gap-2"
-                        initial={{ opacity: 0, x: 12 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: 0.3 + bar.delay, ease }}
-                    >
-                        <div className="flex-1 h-1.5 rounded-full bg-sky-400/[0.08] overflow-hidden">
-                            <motion.div
-                                className="h-full rounded-full bg-gradient-to-r from-sky-400/50 to-sky-400/20"
-                                animate={{ width: ['30%', bar.width, '50%', bar.width] }}
-                                transition={{
-                                    duration: 4 + i * 0.5,
-                                    repeat: Infinity,
-                                    ease: 'easeInOut',
-                                    delay: bar.delay,
-                                }}
-                            />
-                        </div>
-                        <motion.div
-                            className="w-1.5 h-1.5 rounded-full bg-sky-400 flex-shrink-0"
-                            animate={{ opacity: [0.3, 0.8, 0.3] }}
-                            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut', delay: bar.delay }}
-                        />
-                    </motion.div>
-                ))}
-            </div>
-
-
-            {/* Router device at bottom center */}
-            <motion.div
-                className="absolute bottom-[10%] left-1/2 -translate-x-1/2 w-[55%] h-[12%] rounded-xl border border-sky-400/15 bg-gradient-to-r from-sky-950/[0.05] to-sky-900/[0.03] flex items-center px-4 gap-2"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2, ease }}
-            >
-                {/* Device LEDs */}
-                {[0, 1, 2, 3].map((li) => (
-                    <motion.div
-                        key={li}
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: li === 0 ? '#22c55e' : '#0ea5e9' }}
-                        animate={{ opacity: [0.3, 0.9, 0.3], scale: [0.8, 1.1, 0.8] }}
-                        transition={{ duration: 1.2 + li * 0.3, repeat: Infinity, ease: 'easeInOut', delay: li * 0.2 }}
-                    />
-                ))}
-                {/* Activity bar inside device */}
-                <div className="flex-1 ml-2 h-1.5 rounded-full bg-sky-400/[0.08] overflow-hidden">
-                    <motion.div
-                        className="h-full rounded-full bg-gradient-to-r from-sky-400/40 to-sky-300/10"
-                        animate={{ width: ['40%', '90%', '60%', '85%', '40%'] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                </div>
-            </motion.div>
-
-            {/* Vertical data flow paths */}
-            {[{ x: '35%' }, { x: '65%' }].map((path, i) => (
-                <div key={i} className="absolute top-[28%] bottom-[25%]" style={{ left: path.x }}>
-                    <div className="w-px h-full bg-gradient-to-b from-sky-400/10 via-sky-400/5 to-sky-400/10" />
-                    <motion.div
-                        className="absolute w-2 h-2 rounded-full bg-sky-400/40 -left-[3px] shadow-sm shadow-sky-400/20"
-                        animate={{
-                            top: i === 0 ? ['0%', '100%'] : ['100%', '0%'],
-                            opacity: [0, 0.6, 0.6, 0],
-                        }}
-                        transition={{
-                            duration: 2.5,
-                            repeat: Infinity,
-                            ease: 'linear',
-                            delay: i * 1.2,
-                        }}
-                    />
-                </div>
+            {/* Orbiting Data Nodes */}
+            {[
+                { size: 6, dur: 4, delay: 0, x: -35, y: -40 },
+                { size: 4, dur: 3.5, delay: 0.5, x: 40, y: -25 },
+                { size: 8, dur: 4.5, delay: 1, x: 30, y: 35 },
+                { size: 5, dur: 4, delay: 1.5, x: -25, y: 30 },
+            ].map((node, i) => (
+                <motion.div
+                    key={`node-${i}`}
+                    className="absolute bg-sky-400 rounded-full shadow-[0_0_12px_rgba(14,165,233,0.6)]"
+                    style={{
+                        width: node.size,
+                        height: node.size,
+                        left: `calc(50% + ${node.x}%)`,
+                        top: `calc(50% + ${node.y}%)`,
+                    }}
+                    animate={{
+                        y: [0, -15, 0],
+                        opacity: [0.3, 0.8, 0.3],
+                        scale: [0.8, 1.2, 0.8]
+                    }}
+                    transition={{
+                        duration: node.dur,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                        delay: node.delay
+                    }}
+                />
             ))}
+
+            {/* Corner geometric accents (to give it a technical framing) */}
+            <div className="absolute top-[10%] left-[10%] w-8 h-8 border-t-2 border-l-2 border-sky-500/20 rounded-tl-xl" />
+            <div className="absolute bottom-[10%] right-[10%] w-8 h-8 border-b-2 border-r-2 border-sky-500/20 rounded-br-xl" />
         </div>
     );
 };
@@ -173,7 +150,7 @@ const CloudVisual = () => {
     return (
         <div className="absolute inset-0">
             {/* Background glow */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 rounded-full bg-indigo-400/[0.06] blur-3xl" />
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-indigo-500/[0.12] blur-[80px]" />
 
             {/* Rising data particles */}
             {particles.map((p, i) => (
@@ -253,6 +230,8 @@ const CommsVisual = () => {
 
     return (
         <div className="absolute inset-0 flex items-center justify-center">
+            {/* Background glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-emerald-500/[0.08] blur-[80px]" />
             {/* Pulse rings expanding from center */}
             {rings.map((ring) => (
                 <motion.div
@@ -361,7 +340,7 @@ const InfraVisual = () => {
     return (
         <div className="absolute inset-0">
             {/* Background glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-3/4 rounded-full bg-amber-400/[0.04] blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-amber-500/[0.1] blur-[80px]" />
 
             {/* Vertical scan line */}
             <motion.div
@@ -526,7 +505,7 @@ const services: ServiceRow[] = [
     },
     {
         label: 'Comunicaciones',
-        title: 'Central Virtual & Call Center',
+        title: 'Comunicaciones Unificadas (UCaaS)',
         description:
             'Plataforma VitalPBX con operadora automática, colas inteligentes y analíticas avanzadas. Elimina la dependencia de hardware físico.',
         bullets: ['Central VitalPBX', 'Grabación y métricas en tiempo real', 'Cero hardware físico'],
@@ -563,6 +542,51 @@ const slideIn = {
 };
 
 /* ═══════════════════════════════════════════════════════════════════════
+   SPOTLIGHT VISUAL CARD — mouse-tracking glow for service illustrations
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const SpotlightVisualCard = ({ children, colorHex }: { children: React.ReactNode, colorHex: string }) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const [pos, setPos] = useState({ x: 0, y: 0 });
+    const [opacity, setOpacity] = useState(0);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!ref.current) return;
+        const rect = ref.current.getBoundingClientRect();
+        setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    };
+
+    return (
+        <div
+            ref={ref}
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setOpacity(1)}
+            onMouseLeave={() => setOpacity(0)}
+            className="group aspect-square md:aspect-[4/3] rounded-[2rem] relative overflow-hidden transition-all duration-500 ease-out hover:shadow-2xl"
+            style={{
+                backgroundColor: `${colorHex}08`, // Very subtle 5% color tint
+                boxShadow: `0 8px 32px -8px ${colorHex}15`
+            }}
+        >
+            {/* Radial spotlight glow that follows the cursor */}
+            <div
+                className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-[1]"
+                style={{
+                    opacity,
+                    background: `radial-gradient(600px circle at ${pos.x}px ${pos.y}px, ${colorHex}25, transparent 40%)`,
+                }}
+            />
+            {/* Dynamic border glow on hover */}
+            <div
+                className="pointer-events-none absolute inset-0 rounded-[2rem] transition-opacity duration-300 z-[1]"
+                style={{ opacity, boxShadow: `inset 0 0 0 1px ${colorHex}66` }}
+            />
+            {children}
+        </div>
+    );
+};
+
+/* ═══════════════════════════════════════════════════════════════════════
    MAIN COMPONENT
    ═══════════════════════════════════════════════════════════════════════ */
 
@@ -580,9 +604,9 @@ const SolutionsShowcase = () => (
                 transition={{ duration: 0.8, ease: 'easeOut' }}
                 className="text-center "
             >
-                <span className="inline-block py-1.5 px-4 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold uppercase tracking-[0.2em] text-brand mb-6">
+                <Badge showPulse={false} className="mb-6 uppercase tracking-[0.2em] text-xs">
                     Nuestras Soluciones
-                </span>
+                </Badge>
                 <h2 className="text-4xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
                     Infraestructura que impulsa{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-400">
@@ -661,10 +685,10 @@ const SolutionsShowcase = () => (
                             viewport={{ once: true, margin: '-80px' }}
                             transition={{ duration: 0.7, ease }}
                         >
-                            <div className="group aspect-square md:aspect-[4/3] bg-slate-50/80 rounded-[2rem] border border-slate-100 relative overflow-hidden cursor-pointer transition-all duration-500 ease-out hover:border-slate-200 hover:shadow-xl hover:shadow-slate-200/50">
+                            <SpotlightVisualCard colorHex={s.iconColor}>
                                 <s.Visual />
                                 <IconOverlay color={s.iconColor}>{s.icon}</IconOverlay>
-                            </div>
+                            </SpotlightVisualCard>
                         </motion.div>
                     </div>
                 ))}

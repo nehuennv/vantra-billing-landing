@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import DotGrid from '../ui/DotGrid';
 import { Building2, Activity, Clock, Headset } from 'lucide-react';
+import { Badge } from '../ui/Badge';
 
 // ==========================================
 // 🧠 1. HELPER: CONTADOR ANIMADO MATEMÁTICO
@@ -70,15 +71,15 @@ const SpotlightCard = ({ children, delay }: { children: React.ReactNode, delay: 
             onMouseMove={handleMouseMove}
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
-            // Cristal blanco ultra pulido
-            className="group relative flex flex-col items-center p-8 rounded-[2rem] bg-white/60 backdrop-blur-xl border border-slate-200/60 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.1)] transition-all duration-500"
+            // Cristal translúcido sin fondo blanco rígido
+            className="group relative flex flex-col items-center p-8 rounded-[2rem] backdrop-blur-xl border border-slate-200/60 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.1)] transition-all duration-500"
         >
             {/* El resplandor que sigue al mouse */}
             <div
                 className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
                 style={{
                     opacity,
-                    background: `radial-gradient(500px circle at ${position.x}px ${position.y}px, rgba(14,165,233,0.08), transparent 40%)`,
+                    background: `radial-gradient(500px circle at ${position.x}px ${position.y}px, rgba(14,165,233,0.15), transparent 40%)`,
                 }}
             />
             {/* Borde celeste que se ilumina al acercar el mouse */}
@@ -86,7 +87,7 @@ const SpotlightCard = ({ children, delay }: { children: React.ReactNode, delay: 
                 className="pointer-events-none absolute inset-0 rounded-[2rem] transition-opacity duration-300 z-0"
                 style={{
                     opacity,
-                    boxShadow: `inset 0 0 0 1px rgba(14,165,233,0.2)`,
+                    boxShadow: `inset 0 0 0 1px rgba(14,165,233,0.4)`,
                 }}
             />
             <div className="relative z-10 flex flex-col items-center text-center w-full">
@@ -114,9 +115,9 @@ const Metrics = () => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="text-center mb-16"
                 >
-                    <span className="inline-block py-1.5 px-4 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold uppercase tracking-[0.2em] text-brand mb-6">
-                        La escala de nuestra red
-                    </span>
+                    <Badge showPulse={false} className="mb-6 uppercase tracking-[0.2em] text-xs">
+                        La Escala de Nuestra Red
+                    </Badge>
                     <h2 className="text-4xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
                         Números que hablan <br className="hidden md:block" />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-400">
@@ -167,11 +168,11 @@ const Metrics = () => {
                         >
                             <Clock size={28} strokeWidth={1.5} />
                         </motion.div>
-                        <span className="text-5xl font-display font-extrabold text-slate-900 mb-2 tabular-nums tracking-tighter">
-                            <AnimatedNumber to={26} suffix=" años" />
+                        <span className="text-4xl font-display font-extrabold text-slate-900 mb-2 tracking-tighter">
+                            3 Décadas
                         </span>
                         <span className="text-lg font-bold text-slate-800 mb-1">De Experiencia</span>
-                        <p className="text-sm text-slate-500 leading-relaxed">Know-how tecnológico operando desde 1996.</p>
+                        <p className="text-sm text-slate-500 leading-relaxed">Operando ininterrumpidamente desde 1996.</p>
                     </SpotlightCard>
 
                     {/* Tarjeta 4: Soporte */}

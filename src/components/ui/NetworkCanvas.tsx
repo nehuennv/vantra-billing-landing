@@ -4,10 +4,12 @@ import { useEffect, useRef } from 'react';
 const NODE_COUNT = 48;
 const MAX_LINK_DIST = 155;
 const DRIFT_SPEED = 0.9;
-const MOUSE_RADIUS = 240;
+// Aumentamos el radio para que atrape más nodos "de lejos", dando sensación de red elástica grande
+const MOUSE_RADIUS = 350;
 const INNER_RADIUS = MOUSE_RADIUS * 0.42;
-const ATTRACT_F = 0.028;
-const REPEL_F = 0.065;
+// ⚡ Multiplicamos las fuerzas x4 y x3 para que reaccione rápido y "escape" o "siga" más fuerte
+const ATTRACT_F = 0.12;
+const REPEL_F = 0.18;
 
 // Brand sky hue but desaturated/shifted to act as subtle background mesh.
 // This is NOT the exact brand #0ea5e9 (14,165,233) — it's a slate-cyan tint
@@ -80,6 +82,11 @@ const NetworkCanvas = () => {
         const ro = new ResizeObserver(resize);
         ro.observe(parent);
 
+        // Smooth mouse states
+        let sMouseX = 0;
+        let sMouseY = 0;
+        let sMouseOp = 0;
+
         const onMove = (e: MouseEvent) => {
             const rect = canvas.getBoundingClientRect();
             mouseRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -122,8 +129,26 @@ const NetworkCanvas = () => {
             const dtF = dt / 16.67;
 
             ctx.clearRect(0, 0, W, H);
-            const mouse = mouseRef.current;
+            ctx.globalAlpha = 1;
+
+            // ── Mouse smoothing logic for premium feel ─────────────
+            if (mouseRef.current) {
+                if (sMouseOp === 0) {
+                    sMouseX = mouseRef.current.x;
+                    sMouseY = mouseRef.current.y;
+                } else {
+                    sMouseX += (mouseRef.current.x - sMouseX) * 0.12;
+                    sMouseY += (mouseRef.current.y - sMouseY) * 0.12;
+                }
+                sMouseOp += (1 - sMouseOp) * 0.08;
+            } else {
+                sMouseOp += (0 - sMouseOp) * 0.08;
+            }
+            const activeMouse = sMouseOp > 0.001;
+            const mouse = activeMouse ? { x: sMouseX, y: sMouseY, op: sMouseOp } : null;
+
             const cols = Math.ceil(W / CELL) | 0;
+            const RGB_BASE = `rgb(${CR},${CG},${CB})`;
 
             // ── Physics ────────────────────────────────────────────────────────
             for (let i = 0; i < NODE_COUNT; i++) {
@@ -132,17 +157,21 @@ const NetworkCanvas = () => {
 
                 if (mouse) {
                     const dx = n.x - mouse.x, dy = n.y - mouse.y;
-                    const d2 = dx * dx + dy * dy;
-                    if (d2 < MOUSE_RADIUS * MOUSE_RADIUS && d2 > 0.01) {
-                        const dist = Math.sqrt(d2);
-                        mfi = 1 - dist / MOUSE_RADIUS;
-                        if (dist < INNER_RADIUS) {
-                            const f = Math.pow(1 - dist / INNER_RADIUS, 2) * REPEL_F;
-                            n.vx += (dx / dist) * f; n.vy += (dy / dist) * f;
-                        } else {
-                            const t = (dist - INNER_RADIUS) / (MOUSE_RADIUS - INNER_RADIUS);
-                            const f = (1 - t) * ATTRACT_F;
-                            n.vx -= (dx / dist) * f; n.vy -= (dy / dist) * f;
+
+                    // Fast rough distance check (Manhattan distance) before expensive multiplication
+                    if (Math.abs(dx) + Math.abs(dy) < MOUSE_RADIUS * 1.5) {
+                        const d2 = dx * dx + dy * dy;
+                        if (d2 < MOUSE_RADIUS * MOUSE_RADIUS && d2 > 0.01) {
+                            const dist = Math.sqrt(d2);
+                            mfi = (1 - dist / MOUSE_RADIUS) * mouse.op;
+                            if (dist < INNER_RADIUS) {
+                                const f = Math.pow(1 - dist / INNER_RADIUS, 2) * REPEL_F * mouse.op;
+                                n.vx += (dx / dist) * f; n.vy += (dy / dist) * f;
+                            } else {
+                                const t = (dist - INNER_RADIUS) / (MOUSE_RADIUS - INNER_RADIUS);
+                                const f = (1 - t) * ATTRACT_F * mouse.op;
+                                n.vx -= (dx / dist) * f; n.vy -= (dy / dist) * f;
+                            }
                         }
                     }
                 }
@@ -158,16 +187,21 @@ const NetworkCanvas = () => {
             }
 
             // ── Mouse spotlight ─────────────────────────────────────────────────
+            ctx.fillStyle = RGB_BASE;
+            ctx.strokeStyle = RGB_BASE;
+
             if (mouse) {
-                const sr = MOUSE_RADIUS * 1.1;
-                const g0 = ctx.createRadialGradient(mouse.x, mouse.y, INNER_RADIUS * 0.3, mouse.x, mouse.y, sr);
-                g0.addColorStop(0, `rgba(${CR},${CG},${CB},0.07)`);
-                g0.addColorStop(0.5, `rgba(${CR},${CG},${CB},0.025)`);
+                const sr = MOUSE_RADIUS * 1.2; // Spotlight un poco más amplio
+                const g0 = ctx.createRadialGradient(mouse.x, mouse.y, INNER_RADIUS * 0.2, mouse.x, mouse.y, sr);
+                g0.addColorStop(0, `rgba(${CR},${CG},${CB},${0.12 * mouse.op})`); // Más brillante en el centro
+                g0.addColorStop(0.5, `rgba(${CR},${CG},${CB},${0.04 * mouse.op})`);
                 g0.addColorStop(1, `rgba(${CR},${CG},${CB},0)`);
                 ctx.beginPath();
                 ctx.arc(mouse.x, mouse.y, sr, 0, Math.PI * 2);
+                ctx.globalAlpha = 1;
                 ctx.fillStyle = g0;
                 ctx.fill();
+                ctx.fillStyle = RGB_BASE; // Restore
             }
 
             // ── Build neighbors ─────────────────────────────────────────────────
@@ -199,6 +233,8 @@ const NetworkCanvas = () => {
 
             // ── Triangles ───────────────────────────────────────────────────────
             const MAX_DEG = 10;
+            ctx.fillStyle = RGB_BASE; // Set ONCE for triangles and nodes
+
             for (let i = 0; i < NODE_COUNT; i++) {
                 const dI = Math.min(nbCount[i], MAX_DEG), oI = nbOffset[i];
                 for (let a = 0; a < dI; a++) {
@@ -229,17 +265,18 @@ const NetworkCanvas = () => {
                         // HARD CLAMP: triangle never goes above 0.12
                         const triAlpha = Math.min((0.02 + triMF * 0.10) * cMul, 0.12);
 
+                        ctx.globalAlpha = triAlpha;
                         ctx.beginPath();
                         ctx.moveTo(ni.x, ni.y); ctx.lineTo(nj.x, nj.y); ctx.lineTo(nk.x, nk.y);
-                        ctx.closePath();
-                        ctx.fillStyle = `rgba(${CR},${CG},${CB},${triAlpha})`;
-                        ctx.fill();
+                        ctx.fill(); // auto close
                     }
                 }
             }
             triSeen.fill(0);
 
             // ── Edges ───────────────────────────────────────────────────────────
+            ctx.strokeStyle = RGB_BASE; // Set ONCE for edges
+
             for (let i = 0; i < NODE_COUNT; i++) {
                 const n = nodes[i], off = nbOffset[i];
                 for (let a = 0; a < nbCount[i]; a++) {
@@ -258,9 +295,9 @@ const NetworkCanvas = () => {
                     const alpha = Math.min(fade * (0.30 + eMF * 3.0) * cMul, 0.55);
                     const lw = 0.6 + eMF * 1.0;
 
-                    ctx.beginPath();
-                    ctx.strokeStyle = `rgba(${CR},${CG},${CB},${alpha})`;
+                    ctx.globalAlpha = alpha;
                     ctx.lineWidth = lw;
+                    ctx.beginPath();
                     ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
                     ctx.stroke();
                 }
@@ -272,24 +309,23 @@ const NetworkCanvas = () => {
                 const mfi = mf[i];
                 const cMul = centerMul(n.x, n.y);
 
+                // Accelerated halo: 2 overlapping low-alpha circles instead of 1 gradient
                 if (mfi > 0.01) {
                     const hR = n.r * (3 + mfi * 4);
-                    const hg = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, hR);
-                    // HARD CLAMP: halo alpha capped at 0.25
                     const hAlpha = Math.min(mfi * 0.35 * cMul, 0.25);
-                    hg.addColorStop(0, `rgba(${CR},${CG},${CB},${hAlpha})`);
-                    hg.addColorStop(1, `rgba(${CR},${CG},${CB},0)`);
-                    ctx.beginPath();
-                    ctx.arc(n.x, n.y, hR, 0, Math.PI * 2);
-                    ctx.fillStyle = hg;
-                    ctx.fill();
+
+                    ctx.globalAlpha = hAlpha * 0.6;
+                    ctx.beginPath(); ctx.arc(n.x, n.y, hR * 0.4, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.globalAlpha = hAlpha * 0.25;
+                    ctx.beginPath(); ctx.arc(n.x, n.y, hR, 0, Math.PI * 2); ctx.fill();
                 }
 
-                // HARD CLAMP: dot alpha capped at 0.70
+                // Node dot
                 const dotAlpha = Math.min((n.op + mfi * 0.3) * cMul, 0.70);
+                ctx.globalAlpha = dotAlpha;
                 ctx.beginPath();
                 ctx.arc(n.x, n.y, n.r * (1 + mfi * 0.6), 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${CR},${CG},${CB},${dotAlpha})`;
                 ctx.fill();
             }
 

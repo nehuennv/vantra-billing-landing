@@ -34,9 +34,14 @@ const TrustMarquee = () => {
                 </p>
             </div>
 
-            <div className="relative w-full overflow-hidden">
+            <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 1 }}
+                className="relative w-full overflow-hidden"
+            >
                 {/* === Fade Masks Premium === */}
-                {/* Gradientes laterales para que los logos no se corten de golpe */}
                 <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
                 <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
 
@@ -72,7 +77,7 @@ const TrustMarquee = () => {
                         </div>
                     ))}
                 </motion.div>
-            </div>
+            </motion.div>
         </section>
     );
 };

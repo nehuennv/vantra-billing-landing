@@ -4,7 +4,7 @@ import Logo from '../ui/Logo';
 const Footer = () => {
     return (
         // Anclado al fondo, sin márgenes laterales, con el border-radius SÓLO arriba
-        <footer className="relative bg-slate-950 text-white rounded-t-[3rem] lg:rounded-t-[4rem] overflow-hidden mt-20">
+        <footer className="relative bg-slate-950 text-white rounded-t-[3rem] lg:rounded-t-[4rem] overflow-hidden ">
 
             {/* Fondo de Ruido sutil para matar el negro plano */}
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] mix-blend-overlay pointer-events-none" />
@@ -28,7 +28,7 @@ const Footer = () => {
                         href="/contacto"
                         className="group flex items-center gap-2 bg-brand text-white font-semibold px-8 py-4 rounded-full hover:bg-brand-light transition-all duration-300 shadow-lg shadow-brand/20 hover:-translate-y-0.5 shrink-0"
                     >
-                        Solicitar Cotización
+                        Agendar Asesoría
                         <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </a>
                 </div>
@@ -152,8 +152,7 @@ const Footer = () => {
                 <div className="pt-8 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
                     <p>© {new Date().getFullYear()} GlobalTech. Todos los derechos reservados.</p>
                     <div className="flex items-center gap-6">
-                        <a href="#" className="hover:text-white transition-colors">SLA Legal</a>
-                        <a href="#" className="hover:text-white transition-colors">Términos y Condiciones</a>
+                        <a href="http://" target="_blank" rel="noopener noreferrer">Desarrollado por Vantra</a>
                     </div>
                 </div>
 
@@ -161,5 +160,4 @@ const Footer = () => {
         </footer>
     );
 };
-
 export default Footer;

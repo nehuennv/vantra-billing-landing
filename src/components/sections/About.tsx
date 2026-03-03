@@ -36,30 +36,20 @@ const About = () => {
                             Sobre Nosotros
                         </span>
                         <h2 className="mt-3 text-4xl font-display font-bold text-slate-900 leading-tight max-w-lg">
-                            Más de{' '}
-                            <span className="text-brand">26 años</span>{' '}
-                            conectando empresas líderes
+                            El backbone tecnológico de las{' '}
+                            <span className="text-brand">empresas más exigentes.</span>
                         </h2>
                         <p className="mt-6 text-slate-500 text-lg leading-relaxed">
-                            Llevamos a cada cliente soluciones de comunicación rápidas y
-                            funcionales con productos de última tecnología.
+                            Nacimos en 1996 con una premisa clara: la conectividad no es un servicio, es el corazón del negocio. Hoy, evolucionamos para ser el Partner Tecnológico Integral de empresas líderes en LATAM, España y EE.UU.
                         </p>
                         <p className="mt-4 text-slate-500 leading-relaxed">
-                            Nos destacamos por proveer tecnología virtual a compañías líderes
-                            en Latinoamérica, España y U.S.A. Somos socios estratégicos de
-                            nuestros clientes para crear alianzas y convertirnos en una
-                            extensión de sus equipos.
-                        </p>
-                        <p className="mt-4 text-slate-500 leading-relaxed">
-                            Trabajamos de manera integral desde la asesoría de productos,
-                            capacitación, generación de negocio, logística, soporte técnico y
-                            mercadeo.
+                            No vendemos ancho de banda ni servidores vacíos; diseñamos redes a prueba de fallos, orquestamos migraciones a la nube (Huawei Cloud) y desplegamos infraestructura crítica (Data Centers, UCaaS) asumiendo la responsabilidad total sobre el uptime de nuestros clientes.
                         </p>
                         <a
                             href="/contacto"
                             className="inline-flex items-center gap-2 mt-8 bg-brand text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-brand/30 hover:bg-brand-dark transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/40"
                         >
-                            Solicitar atención personalizada
+                            Agendar Asesoría
                         </a>
                     </motion.div>
 

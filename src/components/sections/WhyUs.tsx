@@ -1,274 +1,306 @@
-import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-    Layers,
-    Zap,
-    Network,
-    Headset,
-    HeartHandshake,
-    ShieldCheck,
-} from 'lucide-react';
+import { Layers, Clock, Network, Headset, HeartHandshake, Trophy, CheckCircle2, Server } from 'lucide-react';
+import { cn } from '../../utils/cn';
+import { Badge } from '../ui/Badge';
 
 /* ═══════════════════════════════════════════════════════════════════════
-   SPOTLIGHT CARD (Agnóstico de color)
+   MICRO-UI COMPONENTS (Ingeniería visual para cada tarjeta)
    ═══════════════════════════════════════════════════════════════════════ */
 
-const BentoSpotlight = ({
-    children,
-    delay = 0,
-    className = '',
-    dark = false,
-}: {
-    children: React.ReactNode;
-    delay?: number;
-    className?: string;
-    dark?: boolean;
-}) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [pos, setPos] = useState({ x: 0, y: 0 });
-    const [opacity, setOpacity] = useState(0);
+// 1. UI para "Soluciones" (Flujo de proyecto)
+const UISoluciones = () => (
+    <div className="flex flex-col gap-4 w-full px-4">
+        {[
+            { step: 'Fase 0', label: 'Análisis de Requerimientos', status: 'done' },
+            { step: 'Fase 1', label: 'Despliegue de Infraestructura', status: 'done' },
+            { step: 'Fase 2', label: 'Optimización y Producción', status: 'active' },
+        ].map((item, i) => (
+            <div key={i} className="flex items-center gap-4 group/step hover:translate-x-2 transition-transform duration-300 cursor-default">
+                <div className="relative flex flex-col items-center">
+                    <motion.div
+                        initial={{ scale: 0 }}
+                        whileInView={{ scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.2, type: "spring" }}
+                        className={cn(
+                            "w-8 h-8 rounded-full flex items-center justify-center border-2 z-10 bg-white transition-colors duration-300",
+                            item.status === 'done' ? "border-sky-500 text-sky-500 group-hover/step:bg-sky-50 group-hover/step:shadow-sm" : "border-sky-200 text-sky-300 group-hover/step:border-sky-400 group-hover/step:text-sky-500 group-hover/step:shadow-sm"
+                        )}
+                    >
+                        {item.status === 'done' ? <CheckCircle2 size={16} /> : <div className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse" />}
+                    </motion.div>
+                    {i !== 2 && <div className="absolute top-8 w-0.5 h-8 bg-sky-100 group-hover/step:bg-sky-300 transition-colors duration-300" />}
+                </div>
+                <div className="flex flex-col">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-500/70 transition-colors duration-300 group-hover/step:text-sky-600">{item.step}</span>
+                    <span className="text-sm font-semibold text-slate-700 transition-colors duration-300 group-hover/step:text-slate-900">{item.label}</span>
+                </div>
+            </div>
+        ))}
+    </div>
+);
 
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!ref.current) return;
-        const rect = ref.current.getBoundingClientRect();
-        setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    };
+// 2. UI para "Soporte" (Status Dashboard)
+const UISoporte = () => (
+    <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-inner transition-colors duration-500 group-hover:bg-sky-50/50 group-hover:border-sky-200/60">
+        <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200/80">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">NOC GlobalTech</span>
+            <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full border border-emerald-100 hover:bg-emerald-100 hover:scale-105 transition-all cursor-default shadow-sm hover:shadow-emerald-500/10">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-[10px] font-bold">ONLINE</span>
+            </div>
+        </div>
+        <div className="space-y-4">
+            {['Servidores Core', 'Enlaces Dedicados', 'Sistemas Cloud'].map((lbl, i) => (
+                <div key={i} className="flex items-center justify-between group/item hover:bg-white p-2 -mx-2 rounded-lg transition-all duration-300 hover:shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] cursor-default">
+                    <div className="flex items-center gap-2.5">
+                        <Server size={14} className="text-slate-400 group-hover/item:text-sky-500 transition-colors" />
+                        <span className="text-xs font-semibold text-slate-600 group-hover/item:text-slate-900 transition-colors">{lbl}</span>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-sky-600 group-hover/item:scale-110 group-hover/item:text-cyan-600 transition-all origin-right">99.9%</span>
+                </div>
+            ))}
+        </div>
+    </div>
+);
 
-    const glowColor = dark ? 'rgba(14,165,233,0.15)' : 'rgba(14,165,233,0.06)';
-    const borderColor = dark ? 'rgba(14,165,233,0.4)' : 'rgba(14,165,233,0.2)';
-
-    return (
-        <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.5, delay, type: 'spring', bounce: 0.2 }}
-            onMouseMove={handleMouseMove}
-            onMouseEnter={() => setOpacity(1)}
-            onMouseLeave={() => setOpacity(0)}
-            className={`group relative rounded-[2rem] border overflow-hidden transition-all duration-500 flex flex-col ${dark
-                ? 'bg-slate-900 border-slate-800 shadow-2xl shadow-brand/5'
-                : 'bg-white border-slate-200/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.1)]'
-                } ${className}`}
-        >
-            <div
-                className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
-                style={{
-                    opacity,
-                    background: `radial-gradient(500px circle at ${pos.x}px ${pos.y}px, ${glowColor}, transparent 40%)`,
-                }}
+// 3. UI para "Inmediatez" (Reloj SLA)
+const UIInmediatez = () => (
+    <div className="relative flex items-center justify-center h-full w-full group/clock cursor-default">
+        {/* Circulo animado */}
+        <svg width="160" height="160" viewBox="0 0 160 160" className="transform -rotate-90 drop-shadow-md transition-transform duration-700 group-hover/clock:scale-[1.15]">
+            <circle cx="80" cy="80" r="70" stroke="#f1f5f9" strokeWidth="8" fill="none" className="transition-colors duration-500 group-hover/clock:stroke-sky-50" />
+            <motion.circle
+                cx="80" cy="80" r="70"
+                stroke="#0ea5e9" strokeWidth="8" fill="none"
+                strokeDasharray="440"
+                initial={{ strokeDashoffset: 440 }}
+                whileInView={{ strokeDashoffset: 40 }}
+                viewport={{ once: true }}
+                transition={{ duration: 2, ease: "easeOut" }}
+                strokeLinecap="round"
+                className="transition-colors duration-500 group-hover/clock:stroke-cyan-400 group-hover/clock:drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
             />
-            <div
-                className="pointer-events-none absolute inset-0 rounded-[2rem] transition-opacity duration-300 z-0"
-                style={{ opacity, boxShadow: `inset 0 0 0 1px ${borderColor}` }}
-            />
-            <div className="relative z-10 flex flex-col h-full w-full">{children}</div>
+        </svg>
+        <div className="absolute flex flex-col items-center transition-transform duration-500 group-hover/clock:scale-110">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 group-hover/clock:text-sky-500 transition-colors">SLA RESPUESTA</span>
+            <span className="text-4xl font-display font-black text-slate-800 tracking-tighter group-hover/clock:text-slate-900">&lt;15<span className="text-xl text-sky-500 group-hover/clock:text-cyan-500 transition-colors">m</span></span>
+        </div>
+    </div>
+);
+
+// 4. UI para "Alianzas" (Red de Nodos)
+const UIAlianzas = () => (
+    <div className="relative w-full h-full flex items-center justify-center min-h-[180px] group/network cursor-default">
+        {/* Nodo Central */}
+        <div className="absolute w-16 h-16 bg-white border border-slate-200 shadow-xl rounded-2xl z-20 flex items-center justify-center transition-all duration-500 group-hover/network:scale-110 group-hover/network:border-sky-300 group-hover/network:shadow-sky-500/20">
+            <Network size={24} className="text-sky-500 transition-transform duration-500 group-hover/network:rotate-12" />
+        </div>
+        {/* Nodos Orbitales */}
+        {[0, 120, 240].map((deg, i) => (
+            <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + i * 0.1, type: "spring" }}
+                className="absolute w-10 h-10 bg-sky-50 border border-sky-100 rounded-full z-10 flex items-center justify-center shadow-sm transition-all duration-500 group-hover/network:bg-sky-100 group-hover/network:scale-125 group-hover/network:border-sky-300"
+                style={{ transform: `rotate(${deg}deg) translateY(-65px) rotate(-${deg}deg)` }}
+            >
+                <div className="w-4 h-4 bg-sky-200 rounded-full transition-all duration-500 group-hover/network:bg-sky-400 group-hover/network:scale-[1.5]" />
+            </motion.div>
+        ))}
+        {/* Líneas conectoras (SVG) */}
+        <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
+            <motion.circle cx="50%" cy="50%" r="65" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 6" fill="none" animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }} className="transition-all duration-500 group-hover/network:stroke-sky-300 group-hover/network:scale-110 origin-center" />
+        </svg>
+    </div>
+);
+
+// 5. UI para "Cercanía" (Chat/Integración)
+const UICercania = () => (
+    <div className="w-full flex flex-col gap-4 group/chat border border-transparent hover:border-sky-100/50 p-4 -m-4 rounded-2xl transition-colors duration-300">
+        <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="self-start max-w-[85%] bg-slate-100 text-slate-600 text-xs p-3 rounded-2xl rounded-tl-sm leading-relaxed transition-all duration-300 hover:bg-slate-200 hover:scale-[1.03] hover:-translate-y-0.5 hover:shadow-sm cursor-default">
+            "Necesitamos escalar el clúster antes del evento de mañana."
         </motion.div>
-    );
-};
+        <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }} className="self-end max-w-[85%] bg-sky-500 text-white text-xs p-3 rounded-2xl rounded-tr-sm leading-relaxed shadow-md shadow-sky-500/20 transition-all duration-300 hover:bg-sky-400 hover:shadow-sky-400/40 hover:scale-[1.03] hover:-translate-y-1 cursor-default group-hover/chat:shadow-lg">
+            "Recibido. Asignando un ingeniero al equipo ahora mismo. En 10 minutos lo resolvemos juntos."
+        </motion.div>
+    </div>
+);
+
+// 6. UI para "Experiencia" (Timeline Track)
+const UIExperiencia = () => (
+    <div className="w-full flex flex-col h-full justify-center group/timeline cursor-default p-4 -mx-4 rounded-2xl hover:bg-slate-50/50 transition-colors duration-500">
+        <div className="flex items-end justify-between mb-3 px-1 transition-transform duration-300 group-hover/timeline:-translate-y-1">
+            <span className="text-sm font-bold text-slate-400 group-hover/timeline:text-slate-600 transition-colors">1996</span>
+            <span className="text-xl font-display font-black text-sky-500 group-hover/timeline:scale-110 group-hover/timeline:text-cyan-500 transition-all origin-right">HOY</span>
+        </div>
+        <div className="relative h-3 w-full bg-slate-100 rounded-full overflow-hidden transition-all duration-300 group-hover/timeline:h-4 group-hover/timeline:shadow-inner">
+            <motion.div
+                initial={{ width: "0%" }}
+                whileInView={{ width: "100%" }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
+                className="absolute top-0 left-0 h-full bg-gradient-to-r from-sky-300 to-sky-500 rounded-full relative overflow-hidden"
+            >
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/timeline:translate-x-[200%] transition-transform duration-[1.5s] ease-in-out" />
+            </motion.div>
+        </div>
+        <p className="text-[10px] text-slate-400 font-medium uppercase tracking-widest mt-4 text-center transition-all duration-300 group-hover/timeline:text-sky-600 group-hover/timeline:tracking-[0.2em]">
+            3 DÉCADAS DE PRECISIÓN
+        </p>
+    </div>
+);
 
 /* ═══════════════════════════════════════════════════════════════════════
-   MAIN COMPONENT
+   DATA & CONFIGURATION
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const pillars = [
+    {
+        title: 'Soluciones Integrales',
+        description: 'Ingeniería End-to-End. Diseñamos e implementamos arquitecturas completas, acompañando todo el ciclo de vida de tu infraestructura IT.',
+        icon: Layers,
+        UI: UISoluciones
+    },
+    {
+        title: 'Soporte Técnico',
+        description: 'Monitoreo Proactivo (NOC). Ingenieros de guardia 24/7/365. Detectamos y resolvemos incidentes críticos antes de que afecten tu operación.',
+        icon: Headset,
+        UI: UISoporte
+    },
+    {
+        title: 'Inmediatez Operativa',
+        description: 'SLA de Respuesta estricto. Sin tickets burocráticos ni niveles interminables. Acceso directo a especialistas Nivel 2 y 3 para resoluciones inmediatas.',
+        icon: Clock,
+        UI: UIInmediatez
+    },
+    {
+        title: 'Alianzas Estratégicas',
+        description: 'Partnerships Globales. Somos socios certificados de los principales vendors tecnológicos (Huawei Cloud, Microsoft) para garantizar robustez de clase mundial.',
+        icon: Network,
+        UI: UIAlianzas
+    },
+    {
+        title: 'Cercanía y Orientación',
+        description: 'Extensión de tu gerencia IT. No somos un proveedor transaccional; actuamos como tu socio tecnológico estratégico con consultoría constante y directa.',
+        icon: HeartHandshake,
+        UI: UICercania
+    },
+    {
+        title: 'Experiencia Comprobada',
+        description: 'El know-how tecnológico perfeccionado operando redes críticas desde 1996. Sabemos qué funciona y qué no en entornos de alta demanda.',
+        icon: Trophy,
+        UI: UIExperiencia
+    },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MAIN COMPONENT: STICKY STACKING DECK
    ═══════════════════════════════════════════════════════════════════════ */
 
 const WhyUs = () => {
     return (
-        <section className="py-24 lg:py-32 relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6">
+        <section className="py-24 lg:py-32  relative">
+
+            {/* Ambient Glow */}
+            <div className="absolute top-40 right-0 w-[500px] h-[500px] bg-sky-200/20 blur-[120px] rounded-full pointer-events-none" />
+
+            <div className="max-w-5xl mx-auto px-6 relative z-10">
 
                 {/* ── Header ── */}
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
-                    className="text-center mb-16 lg:mb-20"
+                    className="text-center mb-20 md:mb-32"
                 >
-                    <span className="inline-block py-1 px-4 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold uppercase tracking-[0.2em] text-brand mb-6">
-                        Nuestro Diferencial
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
-                        Infraestructura seria para empresas <br className="hidden md:block" />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-400">
+                    <Badge showPulse={false} className="mb-6 uppercase tracking-[0.2em] text-xs">
+                        El Diferencial GlobalTech
+                    </Badge>
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+                        Construido para empresas <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-400">
                             que no se detienen.
                         </span>
                     </h2>
                 </motion.div>
 
-                {/* ── Bento Grid ── */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr">
+                {/* ── Mazo Apilable (Stacking Deck) ── */}
+                {/* La magia está acá: flex-col + gap gigante.
+                    Al darle 'sticky' a cada hijo y un 'top' calculado, se superponen al scrollear,
+                    dejando a la vista la barra superior de cada tarjeta.
+                */}
+                <div className="flex flex-col gap-12 pb-[10vh]">
+                    {pillars.map((pillar, index) => {
+                        const Icon = pillar.icon;
+                        const MicroUI = pillar.UI;
 
-                    {/* ━━━ Card 1: Soluciones (wide — 2 cols) ━━━ */}
-                    <BentoSpotlight delay={0} className="md:col-span-2 p-8">
-                        <div className="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center ring-1 ring-brand/20 mb-6 group-hover:bg-brand group-hover:text-white transition-colors duration-300">
-                            <Layers size={24} strokeWidth={1.5} />
-                        </div>
-                        <h3 className="text-2xl font-display font-bold text-slate-900 mb-3">Soluciones Integrales</h3>
-                        <p className="text-slate-500 text-base leading-relaxed max-w-lg mb-6">
-                            Te acompañamos desde el momento cero del proyecto, optimizando la producción en cada etapa de la implementación tecnológica.
-                        </p>
-                        {/* Step progress bar */}
-                        <div className="flex items-center gap-3">
-                            {['Diseño', 'Deploy', 'Soporte'].map((step, i) => (
-                                <div key={step} className="flex items-center gap-3">
-                                    <div className="flex items-center gap-1.5">
-                                        <div className="w-5 h-5 rounded-full bg-brand/10 text-brand flex items-center justify-center text-[10px] font-bold ring-1 ring-brand/20">{i + 1}</div>
-                                        <span className="text-xs font-medium text-slate-500">{step}</span>
-                                    </div>
-                                    {i < 2 && <div className="w-6 h-px bg-slate-200" />}
-                                </div>
-                            ))}
-                        </div>
-                    </BentoSpotlight>
+                        // Cálculo para que cada tarjeta se fije un poquito más abajo que la anterior.
+                        // 120px base + 56px por cada tarjeta que quedó arriba.
+                        const stickyTop = `calc(12vh + ${index * 56}px)`;
 
-                    {/* ━━━ Card 2: Soporte 24/7 (tall — MOCKUP CELU) ━━━ */}
-                    <BentoSpotlight delay={0.1} dark className="md:col-span-1 md:row-span-2 p-2">
-                        <div className="w-full h-full rounded-[1.7rem] bg-slate-950 flex flex-col overflow-hidden relative border border-slate-800/80">
+                        return (
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, y: 50 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                transition={{ duration: 0.6, type: "spring", bounce: 0.2 }}
+                                className="sticky w-full"
+                                style={{ top: stickyTop, zIndex: index }}
+                            >
+                                {/* La Tarjeta en sí: Blanco inmaculado, sombras profundas, bordes refinados.
+                                */}
+                                <div className="group bg-white rounded-[2rem] border border-slate-200/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] hover:border-sky-300 hover:shadow-[0_30px_80px_-15px_rgba(14,165,233,0.15)] transition-all duration-500 overflow-hidden flex flex-col relative hover:-translate-y-1">
 
-                            {/* Dynamic Island */}
-                            <div className="absolute top-0 inset-x-0 flex justify-center pt-2.5 z-20">
-                                <div className="w-24 h-6 rounded-full bg-black flex items-center justify-between px-2.5 shadow-sm">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                    <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
-                                </div>
-                            </div>
-
-                            {/* Header */}
-                            <div className="bg-slate-900 px-5 pt-12 pb-4 border-b border-slate-800">
-                                <h3 className="text-xl font-display font-bold text-white mb-1">GlobalTech NOC</h3>
-                                <p className="text-xs text-slate-400">Monitoreo Activo 24/7</p>
-                            </div>
-
-                            {/* Servicios */}
-                            <div className="flex-1 px-4 py-4 flex flex-col gap-3 bg-slate-950">
-                                {[
-                                    { name: 'Fibra Óptica', status: '100% SLA' },
-                                    { name: 'Huawei Cloud', status: 'Operativo' },
-                                    { name: 'VitalPBX', status: 'Operativo' },
-                                ].map((svc, i) => (
-                                    <div key={svc.name} className="flex items-center gap-3 bg-slate-900/50 rounded-2xl px-4 py-3 border border-slate-800/50">
-                                        <motion.div
-                                            className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.5)]"
-                                            animate={{ opacity: [1, 0.5, 1] }}
-                                            transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
-                                        />
-                                        <div className="flex flex-col flex-1">
-                                            <span className="text-[13px] font-semibold text-slate-200">{svc.name}</span>
-                                            <span className="text-[10px] text-emerald-500">{svc.status}</span>
+                                    {/* Barra de Índice (Lo que queda visible al apilarse) */}
+                                    <div className="h-14 bg-slate-50/50 backdrop-blur-md border-b border-slate-100 transition-colors duration-500 group-hover:bg-sky-50/50 flex items-center px-6 md:px-10 shrink-0">
+                                        <div className="flex items-center gap-4">
+                                            <span className="text-sky-500 font-mono font-bold text-sm transition-transform duration-300 group-hover:scale-110">
+                                                0{index + 1}
+                                            </span>
+                                            <div className="w-1 h-1 rounded-full bg-slate-300 group-hover:bg-sky-400 transition-colors duration-300" />
+                                            <span className="text-slate-500 text-xs font-bold uppercase tracking-[0.15em] group-hover:text-slate-800 transition-colors duration-300">
+                                                {pillar.title}
+                                            </span>
                                         </div>
                                     </div>
-                                ))}
 
-                                <div className="mt-auto px-2 pb-2">
-                                    <p className="text-[11px] text-slate-500 leading-relaxed text-center">
-                                        Ingenieros listos para accionar ante el primer incidente.
-                                    </p>
+                                    {/* Cuerpo de la Tarjeta (Grid 2 columnas en Desktop) */}
+                                    <div className="p-6 md:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 min-h-[340px] items-center">
+
+                                        {/* Izquierda: Texto Principal */}
+                                        <div className="md:col-span-7 flex flex-col">
+                                            <div className="w-16 h-16 rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center mb-8 border border-sky-100/50 shadow-inner group-hover:bg-sky-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-sky-500/30 group-hover:shadow-lg transition-all duration-500">
+                                                <Icon size={32} strokeWidth={1.5} className="transition-colors duration-500" />
+                                            </div>
+                                            <h3 className="text-3xl lg:text-4xl font-display font-bold text-slate-900 mb-5 leading-tight group-hover:text-sky-950 transition-colors duration-300">
+                                                {pillar.title}
+                                            </h3>
+                                            <p className="text-lg text-slate-600 leading-relaxed max-w-lg group-hover:text-slate-800 transition-colors duration-300">
+                                                {pillar.description}
+                                            </p>
+                                        </div>
+
+                                        {/* Derecha: Sub-contenedor de Micro-UI Dinámica */}
+                                        <div className="md:col-span-5 flex items-center justify-center h-full min-h-[220px]">
+                                            <div className="w-full max-w-sm h-full flex items-center justify-center">
+                                                <MicroUI />
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    {/* Resplandor interno de la tarjeta */}
+                                    <div className="absolute bottom-0 right-0 w-64 h-64 bg-sky-50 rounded-full blur-[100px] pointer-events-none -z-10" />
                                 </div>
-                            </div>
-
-                            {/* Barra home */}
-                            <div className="bg-slate-950 pb-2 pt-1 flex justify-center">
-                                <div className="w-1/3 h-1 rounded-full bg-slate-700" />
-                            </div>
-                        </div>
-                    </BentoSpotlight>
-
-                    {/* ━━━ Card 3: Inmediatez ━━━ */}
-                    <BentoSpotlight delay={0.2} className="p-8">
-                        <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center ring-1 ring-amber-500/20 mb-4 group-hover:bg-amber-500 group-hover:text-white transition-colors duration-300">
-                            <Zap size={20} strokeWidth={2} />
-                        </div>
-                        <h3 className="text-xl font-display font-bold text-slate-900 mb-2">Inmediatez Operativa</h3>
-                        <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                            Especialistas dispuestos a solucionar problemas de manera rápida y eficaz.
-                        </p>
-                        {/* Smooth sliding progress bar */}
-                        <div className="w-full h-1 bg-amber-100 rounded-full overflow-hidden">
-                            <motion.div
-                                className="h-full w-1/3 bg-amber-400 rounded-full"
-                                animate={{ x: ['0%', '200%', '0%'] }}
-                                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                            />
-                        </div>
-                    </BentoSpotlight>
-
-                    {/* ━━━ Card 4: Alianzas ━━━ */}
-                    <BentoSpotlight delay={0.3} className="p-8">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center ring-1 ring-indigo-500/20 mb-4 group-hover:bg-indigo-500 group-hover:text-white transition-colors duration-300">
-                            <Network size={20} strokeWidth={2} />
-                        </div>
-                        <h3 className="text-xl font-display font-bold text-slate-900 mb-2">Alianzas Sólidas</h3>
-                        <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                            Red de partners tecnológicos de primera línea para soluciones robustas.
-                        </p>
-                        {/* Static connected nodes */}
-                        <div className="flex items-center gap-1">
-                            {[0, 1, 2, 3].map((i) => (
-                                <React.Fragment key={i}>
-                                    <div className="w-2 h-2 rounded-full bg-indigo-400" />
-                                    {i < 3 && <div className="w-4 h-px bg-indigo-200" />}
-                                </React.Fragment>
-                            ))}
-                        </div>
-                    </BentoSpotlight>
-
-                    {/* ━━━ Card 5: Cercanía (wide — 2 cols, gradient) ━━━ */}
-                    <BentoSpotlight delay={0.4} className="md:col-span-2 p-8 bg-gradient-to-br from-brand to-cyan-600 border-none shadow-lg shadow-brand/20">
-                        <div className="w-12 h-12 rounded-xl bg-white/20 text-white flex items-center justify-center ring-1 ring-white/30 mb-6 backdrop-blur-sm">
-                            <HeartHandshake size={24} strokeWidth={1.5} />
-                        </div>
-                        <h3 className="text-2xl font-display font-bold text-white mb-3">Cercanía y Orientación</h3>
-                        <p className="text-white/80 text-base leading-relaxed max-w-lg">
-                            No somos un proveedor más. Escuchamos al cliente y nos integramos como parte de su equipo IT, brindando asistencia humana, rápida y precisa.
-                        </p>
-                        <HeartHandshake size={200} className="absolute -right-10 -bottom-10 text-white opacity-[0.05] -rotate-12 pointer-events-none" />
-                    </BentoSpotlight>
-
-                    {/* ━━━ Card 6: Experiencia ━━━ */}
-                    <BentoSpotlight delay={0.5} className="p-8 flex flex-col justify-between">
-                        <div>
-                            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center ring-1 ring-slate-200 mb-4 group-hover:bg-slate-800 group-hover:text-white transition-colors duration-300">
-                                <ShieldCheck size={20} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-display font-bold text-slate-900 mb-2">Experiencia</h3>
-                            <p className="text-slate-500 text-sm leading-relaxed mb-5">
-                                Precisión tecnológica adquirida y perfeccionada año tras año, desde 1996.
-                            </p>
-                        </div>
-
-                        {/* Looping timeline wave */}
-                        <div className="space-y-2">
-                            <div className="flex justify-between items-end px-0.5">
-                                <span className="text-[10px] font-bold text-slate-400">'96</span>
-                                <span className="text-[10px] font-bold text-brand">HOY</span>
-                            </div>
-                            <div className="flex items-center gap-[3px] w-full">
-                                {Array.from({ length: 30 }).map((_, i) => (
-                                    <motion.div
-                                        key={i}
-                                        className="flex-1 h-1.5 rounded-full"
-                                        style={{ backgroundColor: 'rgb(226,232,240)' }}
-                                        animate={{
-                                            backgroundColor: [
-                                                'rgb(226,232,240)',
-                                                'rgb(14,165,233)',
-                                                'rgb(226,232,240)',
-                                            ],
-                                        }}
-                                        transition={{
-                                            duration: 4,
-                                            repeat: Infinity,
-                                            delay: i * 0.12,
-                                            ease: 'easeInOut',
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                    </BentoSpotlight>
-
+                            </motion.div>
+                        );
+                    })}
                 </div>
+
             </div>
         </section>
     );
