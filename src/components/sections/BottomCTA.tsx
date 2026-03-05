@@ -134,7 +134,7 @@ const BottomCTA = ({
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="relative"
                     >
-                        <CTACard className="bg-white/90 backdrop-blur-xl border border-slate-200/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-[2.5rem] p-8 md:p-10">
+                        <CTACard className="bg-white/60 backdrop-blur-xl border border-slate-200/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-[2.5rem] p-8 md:p-10">
 
                             <AnimatePresence mode="wait">
                                 {!isSubmitted ? (

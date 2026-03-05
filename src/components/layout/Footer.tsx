@@ -1,4 +1,5 @@
 import { Phone, Mail, MapPin, Instagram, Linkedin, Facebook, MessageCircle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
 
 const Footer = () => {
@@ -24,13 +25,13 @@ const Footer = () => {
                             Hablemos hoy. Nuestro equipo de ingenieros te contactará en menos de 24 horas.
                         </p>
                     </div>
-                    <a
-                        href="/contacto"
+                    <Link
+                        to="/contacto"
                         className="group flex items-center gap-2 bg-brand text-white font-semibold px-8 py-4 rounded-full hover:bg-brand-light transition-all duration-300 shadow-lg shadow-brand/20 hover:-translate-y-0.5 shrink-0"
                     >
                         Agendar Asesoría
                         <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                    </a>
+                    </Link>
                 </div>
 
                 {/* ── 2. Grilla Principal (Matemáticamente distribuida) ── */}
@@ -75,13 +76,13 @@ const Footer = () => {
                             {[
                                 { label: 'Internet Dedicado', href: '/conectividad' },
                                 { label: 'Huawei Cloud', href: '/cloud' },
-                                { label: 'Central Virtual', href: '/comunicaciones' },
+                                { label: 'Central Virtual', href: '/central-virtual' },
                                 { label: 'Data Center', href: '/contacto' },
                             ].map((l) => (
                                 <li key={l.label}>
-                                    <a href={l.href} className="text-slate-400 text-sm hover:text-brand transition-colors duration-200">
+                                    <Link to={l.href} className="text-slate-400 text-sm hover:text-brand transition-colors duration-200">
                                         {l.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -100,9 +101,9 @@ const Footer = () => {
                                 { label: 'Trabajá con nosotros', href: '#' },
                             ].map((l) => (
                                 <li key={l.label}>
-                                    <a href={l.href} className="text-slate-400 text-sm hover:text-brand transition-colors duration-200">
+                                    <Link to={l.href} className="text-slate-400 text-sm hover:text-brand transition-colors duration-200">
                                         {l.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>

@@ -5,50 +5,81 @@ import Logo from './Logo';
 interface SplashScreenProps {
     onComplete: () => void;
     onStartFadeOut?: () => void;
+    isReady?: boolean;
 }
 
-export const SplashScreen = ({ onComplete, onStartFadeOut }: SplashScreenProps) => {
+export const SplashScreen = ({ onComplete, onStartFadeOut, isReady = false }: SplashScreenProps) => {
     const [isHiding, setIsHiding] = useState(false);
     const progress = useMotionValue(0);
     const [displayProgress, setDisplayProgress] = useState(0);
+    const [minimumTimeElapsed, setMinimumTimeElapsed] = useState(false);
 
     useEffect(() => {
-        // Animate the progress value smoothly from 0 to 100
-        const duration = 2000;
-
         const controls = progress.on("change", (latest) => {
             setDisplayProgress(Math.floor(latest));
         });
 
-        const startProgress = setTimeout(() => {
-            progress.set(0);
-            const animateProgress = () => {
-                const step = 100 / (duration / 16); // 60fps approx
-                if (progress.get() < 100) {
-                    progress.set(Math.min(100, progress.get() + step));
-                    requestAnimationFrame(animateProgress);
-                }
-            };
-            requestAnimationFrame(animateProgress);
+        const duration = 2000;
+        let p = 0;
+        let animationFrame: number;
+
+        const animateProgress = () => {
+            const step = 90 / (duration / 16); // animate to 90%
+            if (p < 90) {
+                p = Math.min(90, p + step);
+                progress.set(p);
+                animationFrame = requestAnimationFrame(animateProgress);
+            }
+        };
+
+        const startTimer = setTimeout(() => {
+            animationFrame = requestAnimationFrame(animateProgress);
         }, 400);
 
-        // Sequence timing
-        const hideTimer = setTimeout(() => {
-            setIsHiding(true);
-            if (onStartFadeOut) onStartFadeOut();
-        }, 2800);
-
-        const completeTimer = setTimeout(() => {
-            onComplete();
-        }, 3600);
+        const minTimer = setTimeout(() => {
+            setMinimumTimeElapsed(true);
+        }, 2000); // 2 seconds minimum display time
 
         return () => {
             controls();
-            clearTimeout(startProgress);
-            clearTimeout(hideTimer);
-            clearTimeout(completeTimer);
+            clearTimeout(startTimer);
+            clearTimeout(minTimer);
+            cancelAnimationFrame(animationFrame);
         };
-    }, [onComplete, onStartFadeOut, progress]);
+    }, [progress]);
+
+    useEffect(() => {
+        // When `isReady` and `minimumTimeElapsed` are both true, finish the progress to 100% and hide
+        if (isReady && minimumTimeElapsed) {
+            let p = progress.get();
+            let animationFrame: number;
+
+            const finishProgress = () => {
+                const step = 10 / (400 / 16); // animate remaining 10% in 400ms
+                if (p < 100) {
+                    p = Math.min(100, p + step);
+                    progress.set(p);
+                    animationFrame = requestAnimationFrame(finishProgress);
+                }
+            };
+            animationFrame = requestAnimationFrame(finishProgress);
+
+            const hideTimer = setTimeout(() => {
+                setIsHiding(true);
+                if (onStartFadeOut) onStartFadeOut();
+            }, 600);
+
+            const completeTimer = setTimeout(() => {
+                onComplete();
+            }, 1400);
+
+            return () => {
+                clearTimeout(hideTimer);
+                clearTimeout(completeTimer);
+                cancelAnimationFrame(animationFrame);
+            };
+        }
+    }, [isReady, minimumTimeElapsed, progress, onComplete, onStartFadeOut]);
 
     return (
         <motion.div
@@ -91,17 +122,17 @@ export const SplashScreen = ({ onComplete, onStartFadeOut }: SplashScreenProps) 
 
             {/* --- CORE LOADER CONTENT --- */}
 
-            <div className="relative flex flex-col items-center z-10 w-full max-w-sm px-6 mt-[-5vh]">
+            <div className="relative flex flex-col items-center justify-center z-10 w-full max-w-sm px-6 h-full gap-12">
 
                 {/* 1. The Logo (Center Stage, Beautiful Entrance) */}
                 <motion.div
                     initial={{ y: 20, opacity: 0, scale: 0.95 }}
                     animate={{ y: 0, opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="mb-14"
+                    className="flex justify-center w-full"
                 >
-                    <div className="bg-white/40 p-6 rounded-3xl backdrop-blur-md shadow-sm border border-white/50 ring-1 ring-slate-900/5">
-                        <Logo size="lg" variant="dark" />
+                    <div className="bg-white/40 p-8 rounded-3xl backdrop-blur-md shadow-sm border border-white/50 ring-1 ring-slate-900/5 flex items-center justify-center mx-auto">
+                        <Logo size="lg" variant="dark" className="!mr-1" />
                     </div>
                 </motion.div>
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
 
 const Navbar = () => {
@@ -22,10 +23,10 @@ const Navbar = () => {
             isDropdown: true,
             items: [
                 { label: 'Call Center', href: '/call-center', desc: 'Soluciones avanzadas para atención' },
-                { label: 'Central Virtual', href: '/comunicaciones', desc: 'Comunicaciones unificadas en la nube' },
-                { label: 'Infraestructura', href: '/infraestructura', desc: 'Data center, housing y servidores' },
+                { label: 'Central Virtual', href: '/central-virtual', desc: 'Comunicaciones unificadas en la nube' },
+                { label: 'Infraestructura', href: '/infraestructura', desc: 'Obras civiles y telecomunicaciones corporativas' },
                 { label: 'Internet', href: '/conectividad', desc: 'Conectividad dedicada y simétrica' },
-                { label: 'Huawei Cloud', href: '/cloud', desc: 'Partners oficiales de infraestructura local' }
+                { label: 'IzziChat', href: '/izzichat', desc: 'Omnicanalidad e IA en un solo lugar' }
             ]
         },
         { label: 'Contacto', href: '/contacto' },
@@ -102,12 +103,12 @@ const Navbar = () => {
                                         <ChevronDown size={14} className={`transition-transform duration-300 ${isServicesOpen ? 'rotate-180' : ''}`} />
                                     </div>
                                 ) : (
-                                    <a
-                                        href={link.href}
+                                    <Link
+                                        to={link.href || '#'}
                                         className={`relative z-10 block px-5 py-2 text-sm font-semibold transition-colors duration-200 ${hoveredIndex === i ? 'text-brand' : 'text-slate-600'}`}
                                     >
                                         {link.label}
-                                    </a>
+                                    </Link>
                                 )}
 
                                 {/* Dropdown Menu Desktop - AHORA CON GLASSMORPHISM CORRECTO */}
@@ -125,9 +126,9 @@ const Navbar = () => {
                                                 <div className="w-[600px] bg-white/60 backdrop-blur-2xl rounded-3xl border border-slate-200/60 shadow-xl p-3 overflow-hidden">
                                                     <div className="grid grid-cols-2 gap-2 relative z-10">
                                                         {link.items?.map((item, idx) => (
-                                                            <a
+                                                            <Link
                                                                 key={idx}
-                                                                href={item.href}
+                                                                to={item.href}
                                                                 className="flex flex-col justify-center p-4 rounded-2xl hover:bg-white/80 border border-transparent hover:border-slate-100 hover:shadow-sm hover:-translate-y-0.5 transition-all duration-300 group"
                                                             >
                                                                 <div className="flex items-center justify-between mb-1.5">
@@ -139,7 +140,7 @@ const Navbar = () => {
                                                                 <div className="text-xs font-medium text-slate-500 leading-relaxed group-hover:text-slate-600 transition-colors">
                                                                     {item.desc}
                                                                 </div>
-                                                            </a>
+                                                            </Link>
                                                         ))}
                                                     </div>
                                                 </div>
@@ -154,13 +155,13 @@ const Navbar = () => {
 
                 {/* ── Desktop CTA ───────────────────────────────────────────── */}
                 <div className="hidden md:flex items-center relative z-20">
-                    <a
-                        href="#contacto"
+                    <Link
+                        to="/contacto"
                         className="group flex items-center gap-2 bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-slate-800 transition-all duration-300 hover:shadow-xl hover:shadow-slate-900/20 hover:-translate-y-0.5 active:translate-y-0"
                     >
                         Agendar Asesoría
                         <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-300 text-slate-400 group-hover:text-white" />
-                    </a>
+                    </Link>
                 </div>
 
                 {/* ── Mobile Burger ─────────────────────────────────────────── */}
@@ -215,15 +216,15 @@ const Navbar = () => {
                                                             >
                                                                 <div className="p-2 flex flex-col gap-1">
                                                                     {link.items?.map((item, idx) => (
-                                                                        <a
+                                                                        <Link
                                                                             key={idx}
-                                                                            href={item.href}
+                                                                            to={item.href}
                                                                             onClick={() => setMenuOpen(false)}
                                                                             className="px-4 py-3 rounded-xl hover:bg-white/60 flex flex-col gap-0.5 transition-colors"
                                                                         >
                                                                             <span className="text-base font-bold text-brand">{item.label}</span>
                                                                             <span className="text-xs font-medium text-slate-500">{item.desc}</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     ))}
                                                                 </div>
                                                             </motion.div>
@@ -231,14 +232,14 @@ const Navbar = () => {
                                                     </AnimatePresence>
                                                 </div>
                                             ) : (
-                                                <a
-                                                    href={link.href}
+                                                <Link
+                                                    to={link.href || '#'}
                                                     onClick={() => setMenuOpen(false)}
                                                     className="flex items-center justify-between px-4 py-4 rounded-2xl text-lg font-display font-bold text-slate-800 hover:bg-white/50 hover:text-brand transition-colors group"
                                                 >
                                                     {link.label}
                                                     <ArrowRight size={18} className="text-slate-300 group-hover:text-brand group-hover:translate-x-1 transition-all" />
-                                                </a>
+                                                </Link>
                                             )}
                                         </motion.li>
                                     ))}
@@ -251,14 +252,14 @@ const Navbar = () => {
                                 transition={{ delay: 0.3 }}
                                 className="pt-6 border-t border-slate-200/60 mt-auto shrink-0"
                             >
-                                <a
-                                    href="#contacto"
+                                <Link
+                                    to="/contacto"
                                     onClick={() => setMenuOpen(false)}
                                     className="w-full flex items-center justify-center gap-2 bg-brand text-white font-semibold py-4 rounded-2xl text-base shadow-lg shadow-brand/25 hover:bg-brand-dark transition-colors"
                                 >
                                     Agendar Asesoría
                                     <ArrowRight size={18} />
-                                </a>
+                                </Link>
                             </motion.div>
                         </motion.div>
                     )}
