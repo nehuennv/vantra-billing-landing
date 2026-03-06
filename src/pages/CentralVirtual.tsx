@@ -1,329 +1,481 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Zap, LayoutDashboard, Phone, Monitor, CheckCircle2, Bot, SlidersHorizontal, ShieldCheck } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
-import DotGrid from '../components/ui/DotGrid';
+import {
+    ArrowRight, LayoutDashboard, Phone, Monitor, Bot,
+    SlidersHorizontal, ShieldCheck, CheckCircle2
+} from 'lucide-react';
 import { useContactStore } from '../store/useContactStore';
+import { Badge } from '../components/ui/Badge';
+import { SpotlightCard } from '../components/ui/MotionSpotlightCard';
+import BottomCTA from '../components/sections/BottomCTA';
+import type { FormField } from '../components/sections/BottomCTA';
 
-const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: (delay: number) => ({
-        opacity: 1, y: 0,
-        transition: { duration: 0.6, ease: 'easeOut' as const, delay },
-    }),
-};
-
-/* ─── Bullet renderer ─── */
-const Bullet = ({ text, idx }: { text: string; idx: number }) => {
-    const colonIdx = text.indexOf(':');
-    const hasBold = colonIdx > 0 && colonIdx < 40;
-
-    return (
-        <motion.li
-            initial={{ opacity: 0, x: -8 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: idx * 0.06 }}
-            className="flex items-start gap-3 text-slate-600 text-[15px] group/b"
-        >
-            <CheckCircle2 size={18} className="text-brand mt-0.5 shrink-0 transition-transform duration-300 group-hover/b:scale-110" strokeWidth={2.2} />
-            <span className="leading-relaxed transition-colors duration-300 group-hover/b:text-slate-800">
-                {hasBold ? (
-                    <>
-                        <strong className="text-slate-800 font-semibold">{text.slice(0, colonIdx)}:</strong>
-                        {text.slice(colonIdx + 1)}
-                    </>
-                ) : text}
-            </span>
-        </motion.li>
-    );
-};
-
-/* ─── Section wrapper for feature showcases ─── */
-interface ShowcaseProps {
-    icon: React.ReactNode;
-    subtitle: string;
-    title: string;
-    description?: string;
-    bullets: string[];
-    image?: string;
-    imageAlt?: string;
-    imageOnLeft?: boolean;
-}
-
-const FeatureSection = ({ icon, subtitle, title, description, bullets, image, imageAlt, imageOnLeft = false }: ShowcaseProps) => (
-    <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 mb-12">
-            <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-        </div>
-        <div className="max-w-7xl mx-auto px-6">
-            <div className={`flex flex-col ${image ? (imageOnLeft ? 'lg:flex-row-reverse' : 'lg:flex-row') : ''} items-center gap-10 lg:gap-16`}>
-                {/* Text */}
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-60px' }}
-                    transition={{ duration: 0.6, ease: 'easeOut' }}
-                    className={`w-full ${image ? 'flex-1' : 'max-w-4xl mx-auto'}`}
-                >
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center border border-sky-100">
-                            {icon}
-                        </div>
-                        <span className="text-sm font-semibold uppercase tracking-widest text-brand">{subtitle}</span>
-                    </div>
-                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-slate-900 tracking-tight mb-4 leading-tight">
-                        {title}
-                    </h2>
-                    {description && (
-                        <p className="text-slate-500 text-base md:text-lg leading-relaxed mb-6 max-w-xl font-normal">{description}</p>
-                    )}
-                    <ul className="space-y-3">
-                        {bullets.map((b, i) => <Bullet key={i} text={b} idx={i} />)}
-                    </ul>
-                </motion.div>
-                {/* Image */}
-                {image && (
-                    <motion.div
-                        initial={{ opacity: 0, x: imageOnLeft ? -20 : 20, scale: 0.97 }}
-                        whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                        viewport={{ once: true, margin: '-60px' }}
-                        transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
-                        className="flex-1 w-full relative group"
-                    >
-                        <div className="absolute -inset-3 bg-gradient-to-br from-brand/8 via-transparent to-sky-200/15 rounded-2xl blur-2xl opacity-70 pointer-events-none transition-opacity duration-500 group-hover:opacity-100" />
-                        <div className="relative rounded-2xl overflow-hidden shadow-xl shadow-slate-900/8 border border-slate-200/60 bg-white transition-all duration-500 ease-out group-hover:shadow-2xl group-hover:border-brand/20">
-                            <img src={image} alt={imageAlt || title} className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" />
-                        </div>
-                    </motion.div>
-                )}
-            </div>
-        </div>
-    </section>
-);
-
-/* ─── Features Grid data ─── */
-const featuresGrid = [
+const CENTRALVIRTUAL_FORM_FIELDS: FormField[] = [
+    { id: 'name', label: 'Nombre y apellido *', type: 'text', required: true, placeholder: 'Tu nombre', width: 'half' },
+    { id: 'company', label: 'Empresa *', type: 'text', required: true, placeholder: 'Ej: Empresa S.A.', width: 'half' },
+    { id: 'email', label: 'Email *', type: 'email', required: true, placeholder: 'tu@correo.com', width: 'half' },
+    { id: 'phone', label: 'Teléfono *', type: 'tel', required: true, placeholder: '+54 ...', width: 'half' },
+    { id: 'extensions', label: 'Cantidad de internos', type: 'text', required: false, placeholder: 'Ej: 15 internos', width: 'full' },
     {
-        category: 'Automatización',
-        icon: <Bot size={22} strokeWidth={1.5} />,
-        items: ['IVR (Operadora automática)', 'Música en espera personalizada', 'Identificador de llamadas'],
+        id: 'portable',
+        label: '¿Tienen números portables? *',
+        type: 'select',
+        required: true,
+        options: [
+            { value: 'yes', label: 'Sí' },
+            { value: 'no', label: 'No' },
+            { value: 'unsure', label: 'No estoy seguro' }
+        ],
+        width: 'full'
     },
-    {
-        category: 'Control',
-        icon: <SlidersHorizontal size={22} strokeWidth={1.5} />,
-        items: ['Colas de llamadas', 'Grupos de anillo', 'Condición de tiempo'],
-    },
-    {
-        category: 'Avanzado',
-        icon: <ShieldCheck size={22} strokeWidth={1.5} />,
-        items: ['Call Spy (Escucha)', 'Salas de conferencia', 'Intercom & DISA'],
-    },
+    { id: 'message', label: 'Comentarios adicionales', type: 'textarea', placeholder: 'Más detalles...', width: 'full' }
 ];
+import centralVirtualHeroImg from '../img/servicesImages/central-virtual.webp';
 
-/* ═══════════════════════════════════════════════════════════════
-   CENTRAL TELEFÓNICA VIRTUAL — Dedicated Landing Page
-   ═══════════════════════════════════════════════════════════════ */
+import OficinaInstantaneaVisual from '../components/sections/central-virtual/visuals/OficinaInstantaneaVisual';
+import LineaIPVisual from '../components/sections/central-virtual/visuals/LineaIPVisual';
+import EquipamientoVisual from '../components/sections/central-virtual/visuals/EquipamientoVisual';
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PAGE COMPONENT
+   ═══════════════════════════════════════════════════════════════════════ */
+
 const CentralVirtual = () => {
     const openModal = useContactStore(s => s.openModal);
+    const { scrollYProgress } = useScroll();
+
+    const heroY = useTransform(scrollYProgress, [0, 0.2], [0, 150]);
+    const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
 
     return (
-        <main className="relative min-h-screen bg-white text-slate-900">
+        <main className="relative flex flex-col min-h-screen bg-white text-slate-900 font-sans selection:bg-brand/20 selection:text-brand-dark overflow-x-hidden">
             <Helmet>
-                <title>Central Telefónica Virtual | Vantra Cloud Solutions</title>
-                <meta name="description" content="Integrá y organizá la telefonía de tu empresa sin cables ni equipos costosos. Tecnología VoIP premium con actualizaciones constantes." />
+                <title>Central Telefónica Virtual | Globaltech</title>
+                <meta name="description" content="Integra y organiza la telefonía de tu empresa utilizando el poder de Internet. Oficina instantánea, ahorro operativo y escalabilidad." />
             </Helmet>
 
-            {/* Global dot background */}
-            <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />
+            {/* Global Ambient Dot Background */}
+            <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none z-0" />
 
-            <div className="relative z-10">
+            <div className="relative z-10 flex flex-col">
 
-                {/* ──────────── HERO ──────────── */}
-                <section className="relative w-full min-h-[75vh] flex items-center py-20 md:py-28">
-                    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-                        <div className="absolute -top-[30%] -right-[15%] w-[900px] h-[900px] bg-brand-light/12 blur-[150px] rounded-full" />
-                        <div className="absolute -bottom-[30%] -left-[15%] w-[700px] h-[700px] bg-sky-200/12 blur-[150px] rounded-full" />
-                    </div>
-                    <DotGrid cols={12} rows={8} className="absolute inset-0 opacity-40 z-0" />
+                {/* ──────────── LIGHT HERO ──────────── */}
+                <section className="relative w-full pt-32 pb-16 md:pt-48 md:pb-24 px-6 overflow-hidden">
+                    <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0 pointer-events-none z-0">
+                        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-sky-100/50 via-white/0 to-white/0" />
+                    </motion.div>
 
-                    <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-12 lg:gap-16">
-                        {/* Left */}
-                        <div className="md:w-[55%] flex flex-col items-start text-left shrink-0">
-                            <Badge delay={0.1} className="mb-8 ring-slate-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
-                                <Zap size={14} />
-                                Solución Cloud de Última Generación
-                            </Badge>
+                    <div className="max-w-7xl mx-auto relative z-10">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-                            <motion.h1
-                                custom={0.2} initial="hidden" animate="visible" variants={fadeUp}
-                                className="font-display font-bold tracking-tight text-slate-900 text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.15]"
-                            >
-                                Central Telefónica Virtual:{' '}
-                                <span className="bg-gradient-to-r from-brand to-brand-dark bg-clip-text text-transparent">Tu oficina donde vos estés</span>
-                            </motion.h1>
+                            {/* Left Text Column */}
+                            <div className="col-span-1 lg:col-span-7 flex flex-col items-start text-left">
+                                <Badge delay={0} className="mb-6">
+                                    Conectividad Global sin Límites
+                                </Badge>
 
-                            <motion.p
-                                custom={0.3} initial="hidden" animate="visible" variants={fadeUp}
-                                className="mt-8 text-slate-600 text-lg md:text-xl leading-relaxed max-w-xl"
-                            >
-                                Integrá y organizá la telefonía de tu empresa sin cables ni equipos costosos. Actualizaciones constantes y tecnología VoIP premium.
-                            </motion.p>
-
-                            <motion.div custom={0.4} initial="hidden" animate="visible" variants={fadeUp} className="mt-12">
-                                <button
-                                    onClick={() => openModal()}
-                                    className="group inline-flex items-center gap-2.5 px-8 py-4 bg-brand hover:bg-brand-dark text-white font-semibold rounded-full transition-all duration-300 ease-out shadow-lg shadow-brand/25 hover:shadow-xl hover:shadow-brand/35 hover:-translate-y-1 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
+                                <motion.h1
+                                    initial={{ opacity: 0, y: 15 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.6, delay: 0.1 }}
+                                    className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
                                 >
-                                    Solicitar Cotización
-                                    <ArrowRight size={18} className="transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
-                                </button>
+                                    Central Telefónica Virtual: <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">Tu oficina donde vos estés.</span>
+                                </motion.h1>
+
+                                <motion.p
+                                    initial={{ opacity: 0, y: 15 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.6, delay: 0.2 }}
+                                    className="text-lg md:text-xl text-slate-600 leading-relaxed font-medium max-w-2xl"
+                                >
+                                    Integrá y organizá la telefonía de tu empresa utilizando el poder de Internet. Comunicate desde cualquier lugar, eliminando equipos físicos, mantenimiento complejo y costosas infraestructuras.
+                                </motion.p>
+
+                                <motion.div
+                                    initial={{ opacity: 0, y: 15 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.6, delay: 0.3 }}
+                                    className="mt-10 flex flex-col sm:flex-row items-center gap-6"
+                                >
+                                    <button
+                                        onClick={() => openModal()}
+                                        className="group relative inline-flex items-center gap-2 bg-slate-900 text-white font-bold px-8 py-4 rounded-full shadow-[0_10px_30px_rgba(15,23,42,0.15)] hover:shadow-[0_15px_40px_rgba(15,23,42,0.25)] hover:bg-slate-800 transition-all duration-300 ease-out hover:-translate-y-1 focus:outline-none"
+                                    >
+                                        Solicitar Cotización
+                                        <ArrowRight size={18} className="transition-transform duration-300 ease-out group-hover:translate-x-1 text-slate-300 group-hover:text-white" />
+                                    </button>
+                                </motion.div>
+                            </div>
+
+                            {/* Right Image Placeholder Column */}
+                            <motion.div
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.6, delay: 0.3 }}
+                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto md:h-[450px]"
+                            >
+                                <div className="absolute inset-0 bg-slate-100 rounded-3xl overflow-hidden border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] flex items-center justify-center group/hero bg-gradient-to-br from-slate-100 to-sky-50">
+                                    <img
+                                        src={centralVirtualHeroImg}
+                                        alt="Central Virtual Telefónica"
+                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/hero:scale-105 opacity-90"
+                                        onError={(e) => { // Fallback to unsplash if missing image
+                                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop';
+                                        }}
+                                    />
+                                    <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-3xl pointer-events-none z-10" />
+                                </div>
                             </motion.div>
                         </div>
-
-                        {/* Right — Hero Image */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 30, scale: 0.95 }}
-                            animate={{ opacity: 1, x: 0, scale: 1 }}
-                            transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
-                            className="w-full md:w-[42%] relative group"
-                        >
-                            <div className="absolute -inset-6 bg-gradient-to-tr from-brand/10 to-sky-400/10 rounded-[2.5rem] blur-3xl -z-10 transition-opacity duration-500 group-hover:opacity-80" />
-                            <img
-                                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop"
-                                alt="Central telefónica virtual profesional"
-                                className="w-full h-auto aspect-[4/5] object-cover rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.12)] border border-slate-200/40 block transition-all duration-700 ease-out group-hover:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.18)] group-hover:scale-[1.01]"
-                            />
-                        </motion.div>
                     </div>
                 </section>
 
-                {/* ──────────── SECCIÓN 1: BENEFICIOS & OFICINA INSTANTÁNEA ──────────── */}
-                <FeatureSection
-                    icon={<LayoutDashboard size={20} strokeWidth={1.5} />}
-                    subtitle="Oficina Instantánea"
-                    title="Beneficios: Tu Equipo Conectado Sin Fronteras"
-                    description="Activá la telefonía de tu empresa en minutos, sin mantenimiento in-situ ni inversiones en infraestructura física. Ahorrá desde el primer día."
-                    bullets={[
-                        'Oficina Instantánea: Sumá empleados sin importar su ubicación geográfica, todos bajo el mismo número.',
-                        'Escalabilidad: Incrementá extensiones en tiempo récord, sin esperar técnicos ni instalaciones.',
-                        'Ahorro Total: Sin equipos físicos, sin espacios de servidor dedicados, sin costos ocultos de mantenimiento.',
-                    ]}
-                    image="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop"
-                    imageAlt="Oficina moderna con comunicaciones unificadas"
-                />
+                {/* ──────────── CONSOLIDATED BLOCK: ¿QUÉ ES? (Desafío Físico vs Solución Virtual) ──────────── */}
+                <section className="relative py-24 mb-10 w-full overflow-hidden">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(14,165,233,0.03)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
-                {/* ──────────── SECCIÓN 2: FUNCIONAMIENTO & INTERNOS ──────────── */}
-                <FeatureSection
-                    icon={<Phone size={20} strokeWidth={1.5} />}
-                    subtitle="Línea IP & Internos"
-                    title="Funcionamiento: Una Línea, Múltiples Posibilidades"
-                    description="Descubrí cómo funciona la Línea IP y los internos de 3 dígitos para organizar la comunicación interna de tu empresa."
-                    imageOnLeft
-                    bullets={[
-                        'Línea IP: Recibí múltiples llamadas simultáneas en un único número, sin señal de ocupado.',
-                        'Gestión de Internos: Comunicación interna gratuita entre INT 201, 301, etc. sin importar la ubicación física.',
-                        'Filtros Avanzados: "No Molestar", desvíos inteligentes y bloqueo de llamadas no deseadas.',
-                    ]}
-                    image="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1200&auto=format&fit=crop"
-                    imageAlt="Gestión de internos y telefonía IP"
-                />
-
-                {/* ──────────── SECCIÓN 3: EQUIPAMIENTO & APPS ──────────── */}
-                <FeatureSection
-                    icon={<Monitor size={20} strokeWidth={1.5} />}
-                    subtitle="Equipamiento & Software"
-                    title="El Software Que Lo Hace Posible"
-                    description="Llevá tu interno en el bolsillo con apps multiplataforma y hardware de alta gama que se conecta sin complicaciones."
-                    bullets={[
-                        'App para PC/Celular: Integración total con VitalPBX para llevar el interno en el bolsillo, estés donde estés.',
-                        'Teléfonos IP: Hardware de alta gama con conexión Wi-Fi/Cable sin bocas adicionales de red.',
-                        'Buzón de Voz: Mensajes directo al correo para que nada se pierda, incluso fuera de horario.',
-                    ]}
-                    image="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop"
-                    imageAlt="Apps y equipamiento para telefonía IP"
-                />
-
-                {/* ──────────── FUNCIONES AVANZADAS GRID ──────────── */}
-                <section className="py-14 md:py-20">
-                    <div className="max-w-7xl mx-auto px-6 mb-12">
-                        <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-                    </div>
-                    <div className="max-w-7xl mx-auto px-6">
-                        <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: '-60px' }}
-                            transition={{ duration: 0.6, ease: 'easeOut' }}
-                            className="text-center mb-12"
+                    <div className="max-w-7xl mx-auto px-6 relative z-10">
+                        <SpotlightCard
+                            spotlightColor="rgba(14, 165, 233, 0.08)"
+                            className="w-full flex flex-col border border-slate-200/80 rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_80px_-10px_rgba(14,165,233,0.15)] transition-all duration-500 overflow-hidden group/main"
                         >
-                            <span className="text-sm font-semibold uppercase tracking-widest text-brand">Funciones Pro</span>
-                            <h2 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-slate-900 tracking-tight mt-3 leading-tight">
-                                Funciones Avanzadas Incluidas
-                            </h2>
-                            <p className="text-slate-500 text-base md:text-lg leading-relaxed mt-4 max-w-2xl mx-auto font-normal">
-                                Todo lo que necesitás para una central telefónica profesional, sin costos extras.
-                            </p>
-                        </motion.div>
+                            <div className="flex flex-col lg:flex-row items-stretch">
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                            {featuresGrid.map((group, gi) => (
+                                {/* ── LEFT HALF: El Problema Físico (Dark) ── */}
                                 <motion.div
-                                    key={group.category}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: '-40px' }}
-                                    transition={{ duration: 0.5, ease: 'easeOut', delay: gi * 0.1 }}
-                                    className="relative rounded-2xl border border-slate-200/60 bg-white p-6 md:p-8 shadow-sm hover:shadow-lg hover:border-brand/20 transition-all duration-500 group"
+                                    className="w-full lg:w-1/2 p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-slate-900 relative overflow-hidden"
+                                    initial={{ opacity: 0, x: -30 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true, amount: 0.15 }}
+                                    transition={{ duration: 0.7 }}
                                 >
-                                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-sky-50/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                                    <div className="relative">
-                                        <div className="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center border border-sky-100 mb-4 transition-colors duration-300 group-hover:bg-brand group-hover:text-white group-hover:border-brand">
-                                            {group.icon}
-                                        </div>
-                                        <h3 className="text-lg font-display font-bold text-slate-900 mb-4">{group.category}</h3>
-                                        <ul className="space-y-2.5">
-                                            {group.items.map((item, ii) => (
-                                                <li key={ii} className="flex items-center gap-2.5 text-slate-600 text-[15px]">
-                                                    <CheckCircle2 size={16} className="text-brand shrink-0" strokeWidth={2.2} />
-                                                    <span>{item}</span>
-                                                </li>
+                                    <div className="absolute -top-20 -left-20 w-[300px] h-[300px] rounded-full bg-red-500/10 blur-[100px] pointer-events-none" />
+                                    <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
+
+                                    <div className="relative z-10">
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 10 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ duration: 0.5 }}
+                                            className="inline-flex items-center gap-2 rounded-full bg-red-500/10 text-red-400 px-4 py-1.5 text-xs font-bold tracking-widest uppercase ring-1 ring-red-500/20 mb-8 self-start"
+                                        >
+                                            <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
+                                            Telefonía Tradicional
+                                        </motion.div>
+
+                                        <h3 className="text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-white leading-[1.1] mb-5 tracking-tight">
+                                            Infraestructuras <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Rígidas y Costosas</span>
+                                        </h3>
+
+                                        <p className="text-slate-400 text-base lg:text-lg leading-relaxed mb-10 max-w-lg">
+                                            Instalaciones complejas impiden el crecimiento ágil. Las empresas se enfrentan constantemente a:
+                                        </p>
+
+                                        <div className="space-y-4">
+                                            {[
+                                                'Costosos equipos in-situ que se vuelven obsoletos.',
+                                                'Mantenimientos complejos y técnicos presenciales.',
+                                                'Inflexibilidad para sumar nuevas líneas rápidamente.',
+                                                'Empleados atados a escritorios por cableado físico.'
+                                            ].map((bullet, i) => (
+                                                <motion.div
+                                                    key={i}
+                                                    initial={{ opacity: 0, x: -15 }}
+                                                    whileInView={{ opacity: 1, x: 0 }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
+                                                    className="flex items-start gap-3.5 group/bullet"
+                                                >
+                                                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/20 text-red-400 flex items-center justify-center shrink-0 group-hover/bullet:bg-red-500/25 group-hover/bullet:scale-110 transition-all duration-300">
+                                                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                                                        </svg>
+                                                    </div>
+                                                    <span className="text-slate-300 font-medium text-sm lg:text-[15px] leading-relaxed group-hover/bullet:text-white transition-colors duration-300">{bullet}</span>
+                                                </motion.div>
                                             ))}
-                                        </ul>
+                                        </div>
                                     </div>
                                 </motion.div>
+
+                                {/* ── RIGHT HALF: La Solución Cloud (Light) ── */}
+                                <motion.div
+                                    className="w-full lg:w-1/2 p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-gradient-to-br from-white via-sky-50/30 to-emerald-50/20 relative overflow-hidden"
+                                    initial={{ opacity: 0, x: 30 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true, amount: 0.15 }}
+                                    transition={{ duration: 0.7, delay: 0.15 }}
+                                >
+                                    <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-brand/6 blur-[100px] pointer-events-none" />
+
+                                    <div className="relative z-10">
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 10 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ duration: 0.5, delay: 0.1 }}
+                                            className="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-emerald-600 px-4 py-1.5 text-xs font-bold tracking-widest uppercase ring-1 ring-emerald-200 mb-8 self-start shadow-sm"
+                                        >
+                                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                            Central Virtual
+                                        </motion.div>
+
+                                        <h3 className="text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-slate-900 leading-[1.1] mb-5 tracking-tight">
+                                            Comunicaciones 100% <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">Cloud VoIP</span>
+                                        </h3>
+
+                                        <p className="text-slate-500 text-base lg:text-lg leading-relaxed mb-10 max-w-lg">
+                                            Una plataforma web centralizada y aplicaciones VoIP que liberan tu presupuesto y a tu equipo.
+                                        </p>
+
+                                        <div className="space-y-4">
+                                            {[
+                                                'Oficina Instantánea: Activación de extensiones en minutos.',
+                                                'Ahorro Operativo radical: Cero equipos que se deprecien.',
+                                                'Escalamiento Inteligente: Crece junto a la demanda.',
+                                                'Conexión Remota: Aplicaciones para llevar el teléfono en la PC o celular.'
+                                            ].map((bullet, i) => (
+                                                <motion.div
+                                                    key={i}
+                                                    initial={{ opacity: 0, x: 15 }}
+                                                    whileInView={{ opacity: 1, x: 0 }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 0.4, delay: 0.35 + i * 0.1 }}
+                                                    className="flex items-start gap-3.5 group/bullet"
+                                                >
+                                                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-brand/10 border border-brand/20 text-brand flex items-center justify-center shrink-0 shadow-sm group-hover/bullet:bg-brand group-hover/bullet:text-white group-hover/bullet:scale-110 transitiion-all duration-300">
+                                                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                                                        </svg>
+                                                    </div>
+                                                    <span className="text-slate-700 font-medium text-sm lg:text-[15px] leading-relaxed group-hover/bullet:text-slate-900 transition-colors duration-300">{bullet}</span>
+                                                </motion.div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </motion.div>
+
+                            </div>
+                        </SpotlightCard>
+                    </div>
+                </section>
+
+                {/* ──────────── Z-PATTERN ECOSYSTEM: FUNCIONES Y ARQUITECTURA ──────────── */}
+                <section className="relative py-20">
+                    <div className="max-w-6xl mx-auto px-6 relative z-10">
+
+                        {[
+                            {
+                                label: 'Despliegue Rápido',
+                                title: 'Oficina Instantánea',
+                                description: 'Despliega nuevas oficinas y suma empleados al sistema telefónico en tiempo récord, sin importar su ubicación geográfica. Solo necesitas acceso a Internet.',
+                                bullets: [
+                                    'Escalabilidad en segundos sin configuraciones de red complejas.',
+                                    'Eliminación total de hardware telefónico en sede.',
+                                    'Monitoreo centralizado para toma de decisiones.'
+                                ],
+                                Visual: OficinaInstantaneaVisual,
+                                icon: LayoutDashboard,
+                                colorClass: 'text-sky-600',
+                                bgClass: 'bg-sky-50',
+                                borderClass: 'border-sky-300',
+                                spotlightColor: 'rgba(14,165,233,0.15)',
+                            },
+                            {
+                                label: 'Estructura Lógica',
+                                title: 'Línea IP y Múltiples Internos',
+                                description: 'Una arquitectura diseñada para flexibilidad total. Múltiples llamadas bajo un único número telefónico y numeración jerárquica para tu staff.',
+                                bullets: [
+                                    'Comunicación interna gratuita mediante código de 3 dígitos (Ej. INT 201).',
+                                    'Gestión de Disponibilidad: Función "No Molestar" (DND) inteligente.',
+                                    'Correo de Voz a PC: Recibí audios en formatos digitales de inmediato.'
+                                ],
+                                Visual: LineaIPVisual,
+                                icon: Phone,
+                                colorClass: 'text-indigo-600',
+                                bgClass: 'bg-indigo-50',
+                                borderClass: 'border-indigo-300',
+                                spotlightColor: 'rgba(99,102,241,0.15)',
+                            },
+                            {
+                                label: 'Flexibilidad de Interfaz',
+                                title: 'Equipamiento & Apps Nativas',
+                                description: 'Llevá tu oficina en el bolsillo o en el escritorio. El sistema se acopla a lo que tu equipo ya utiliza a diario.',
+                                bullets: [
+                                    'App PC/Celular: Software nativo de alto rendimiento con listados sincronizados.',
+                                    'Teléfonos IP High-End: Compatibilidad con equipos físicos vía Wi-Fi o Cable.',
+                                    'Soporte VitalPBX: Interfaz avanzada con tecnología aprobada a nivel Global.'
+                                ],
+                                Visual: EquipamientoVisual,
+                                icon: Monitor,
+                                colorClass: 'text-emerald-600',
+                                bgClass: 'bg-emerald-50',
+                                borderClass: 'border-emerald-300',
+                                spotlightColor: 'rgba(16,185,129,0.15)',
+                            }
+                        ].map((s, i) => (
+                            <motion.div
+                                key={s.label}
+                                className="relative min-h-[70vh] flex flex-col justify-center py-20 group/section"
+                                initial="hidden"
+                                whileInView="rest"
+                                whileHover="hover"
+                                viewport={{ once: true, amount: 0.2, margin: "100px" }}
+                                variants={{
+                                    hidden: { opacity: 0 },
+                                    rest: { opacity: 1 },
+                                    hover: { opacity: 1 }
+                                }}
+                            >
+                                <div className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 lg:gap-24 relative z-10`}>
+
+                                    <motion.div
+                                        className="w-full md:w-1/2 perspective-[1000px] will-change-transform"
+                                        variants={{
+                                            hidden: { opacity: 0, x: i % 2 === 0 ? -40 : 40, rotateY: i % 2 === 0 ? -10 : 10 },
+                                            rest: { opacity: 1, x: 0, rotateY: 0 },
+                                            hover: { opacity: 1, x: 0, rotateY: 0 }
+                                        }}
+                                        transition={{ duration: 0.8, ease: "easeOut" }}
+                                    >
+                                        <SpotlightCard
+                                            spotlightColor={s.spotlightColor}
+                                            className={`w-full aspect-[4/3] md:aspect-square relative flex items-center justify-center bg-white/40 border ${s.borderClass} rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] backdrop-blur-md group-hover/section:border-${s.colorClass.split('-')[1]}-400 group-hover/section:shadow-[0_30px_80px_-15px_${s.spotlightColor}] transition-all duration-700`}
+                                        >
+                                            <div className="absolute inset-0 z-10 w-full h-full rounded-[2rem] overflow-hidden">
+                                                <s.Visual />
+                                            </div>
+                                            <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-white/80 to-transparent opacity-0 group-hover/section:opacity-100 transition-opacity duration-700 pointer-events-none z-0" />
+                                        </SpotlightCard>
+                                    </motion.div>
+
+                                    <motion.div
+                                        className="w-full md:w-1/2 space-y-6 will-change-transform"
+                                        variants={{
+                                            hidden: { opacity: 0, x: i % 2 === 0 ? 40 : -40 },
+                                            rest: { opacity: 1, x: 0 },
+                                            hover: { opacity: 1, x: 0 }
+                                        }}
+                                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+                                    >
+                                        <motion.div
+                                            className="flex items-center gap-4 mb-5"
+                                            variants={{
+                                                rest: { x: 0 },
+                                                hover: { x: 10 }
+                                            }}
+                                            transition={{ type: "spring", stiffness: 300 }}
+                                        >
+                                            <div className={`w-14 h-14 rounded-2xl ${s.bgClass} border border-slate-200/50 flex items-center justify-center shadow-inner group-hover/section:scale-110 group-hover/section:shadow-lg transition-all duration-500`}>
+                                                <s.icon size={26} className={s.colorClass} strokeWidth={1.8} />
+                                            </div>
+                                            <span className={`text-sm font-bold uppercase tracking-widest ${s.colorClass}`}>
+                                                {s.label}
+                                            </span>
+                                        </motion.div>
+
+                                        <h3 className="text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15]">
+                                            {s.title}
+                                        </h3>
+                                        <p className="text-slate-500 text-lg leading-relaxed font-normal">
+                                            {s.description}
+                                        </p>
+
+                                        <ul className="space-y-4 pt-4">
+                                            {s.bullets.map((b, idx) => (
+                                                <motion.li
+                                                    key={idx}
+                                                    className="flex items-start gap-4 text-slate-700 font-medium group cursor-default"
+                                                    initial={{ opacity: 0, y: 10 }}
+                                                    whileInView={{ opacity: 1, y: 0 }}
+                                                    viewport={{ once: true, amount: 0.2, margin: "100px" }}
+                                                    transition={{ delay: 0.4 + (idx * 0.1) }}
+                                                    whileHover={{ x: 5 }}
+                                                >
+                                                    <div className={`mt-1.5 min-w-[6px] h-[6px] rounded-full ${s.bgClass} shadow-[0_0_8px_currentColor] ${s.colorClass} transition-all duration-300 group-hover:scale-150 group-hover:bg-current`} />
+                                                    <span className="leading-relaxed group-hover:text-slate-900 transition-colors">{b}</span>
+                                                </motion.li>
+                                            ))}
+                                        </ul>
+                                    </motion.div>
+
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* ──────────── FUNCIONES AVANZADAS GRID (BENTO MINI) ──────────── */}
+                <section className="py-24 relative overflow-hidden ">
+                    <div className="max-w-7xl mx-auto px-6 relative z-10">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.2, margin: "100px" }}
+                            className="text-center mb-16 relative"
+                        >
+                            <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
+                                Funcionalidades <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">Avanzadas Incluidas</span>
+                            </h3>
+                            <p className="mt-4 text-slate-500 text-lg max-w-2xl mx-auto">Herramientas de última generación para una gestión telefónica profesional, sin costos extras.</p>
+                        </motion.div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {[
+                                { category: 'Automatización y Routing', icon: Bot, items: ['IVR (Operadora automática)', 'Música en espera', 'Identificador de llamadas'] },
+                                { category: 'Gestión de Tráfico', icon: SlidersHorizontal, items: ['Colas de recepción', 'Grupos de anillo', 'Transferencia y Estacionamiento'] },
+                                { category: 'Supervisión Activa', icon: ShieldCheck, items: ['Llamada Espía (Monitoreo)', 'Salas de conferencia', 'Intercomunicador y DISA'] }
+                            ].map((feat, idx) => (
+                                <SpotlightCard
+                                    key={idx}
+                                    spotlightColor="rgba(14, 165, 233, 0.1)"
+                                    initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                    viewport={{ once: true, amount: 0.2, margin: "100px" }}
+                                    transition={{ duration: 0.6, delay: idx * 0.1, ease: 'easeOut' }}
+                                    className="group relative flex flex-col bg-white/60 backdrop-blur-xl border border-slate-200/60 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.08)] hover:border-brand/30 p-8 transition-all duration-500"
+                                >
+                                    <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 text-slate-500 flex items-center justify-center shadow-sm group-hover:bg-gradient-to-br group-hover:from-brand group-hover:to-cyan-500 group-hover:text-white group-hover:border-transparent group-hover:scale-110 transition-all duration-500 mb-6">
+                                        <feat.icon size={26} strokeWidth={1.5} />
+                                    </div>
+
+                                    <h4 className="text-xl font-bold text-slate-800 mb-4 group-hover:text-brand transition-colors duration-300">
+                                        {feat.category}
+                                    </h4>
+
+                                    <ul className="space-y-3 z-10 relative">
+                                        {feat.items.map((item, i) => (
+                                            <li key={i} className="flex items-center gap-3 text-slate-600 font-medium text-[15px]">
+                                                <CheckCircle2 size={16} className="text-brand shrink-0" />
+                                                <span className="group-hover:text-slate-900 transition-colors">{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </SpotlightCard>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* ──────────── CTA FINAL ──────────── */}
-                <section className="py-20">
-                    <div className="max-w-7xl mx-auto px-6">
-                        <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-16" />
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                            className="flex flex-col items-center text-center"
-                        >
-                            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 tracking-tight mb-4">
-                                ¿Listo para modernizar tu telefonía?
-                            </h2>
-                            <p className="text-slate-500 text-lg max-w-xl mb-10">
-                                Contactanos y recibí una cotización personalizada sin compromiso.
-                            </p>
-                            <button
-                                onClick={() => openModal()}
-                                className="group px-12 py-5 bg-gradient-to-r from-brand to-brand-light hover:from-brand-dark hover:to-brand transition-all duration-300 ease-out rounded-full font-semibold text-lg text-white shadow-lg shadow-brand/25 hover:shadow-xl hover:shadow-brand/35 hover:-translate-y-1 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
-                            >
-                                Quiero contratar Central Virtual
-                            </button>
-                        </motion.div>
-                    </div>
-                </section>
+                {/* ──────────── GLOBAL BOTTOM CTA ──────────── */}
+                <div className=" relative z-20 ">
+                    <BottomCTA
+                        badgeText="Proyectos a Medida"
+                        title={
+                            <>
+                                ¿Listo para transformar <br className="hidden md:block" /> tu{' '}
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">
+                                    telefonía corporativa?
+                                </span>
+                            </>
+                        }
+                        description="Contactanos y recibí asesoramiento técnico especializado para integrar nuestra Central Virtual. Soluciones de conectividad y telefonía con el respaldo de GlobalTech."
+                        buttonText="Quiero Contactar a un Experto"
+                        fields={CENTRALVIRTUAL_FORM_FIELDS}
+                    />
+                </div>
 
             </div>
         </main>

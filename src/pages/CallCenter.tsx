@@ -8,6 +8,28 @@ import {
 import { useContactStore } from '../store/useContactStore';
 import { Badge } from '../components/ui/Badge';
 import BottomCTA from '../components/sections/BottomCTA';
+import type { FormField } from '../components/sections/BottomCTA';
+
+const CALLCENTER_FORM_FIELDS: FormField[] = [
+    { id: 'name', label: 'Nombre y apellido *', type: 'text', required: true, placeholder: 'Tu nombre', width: 'half' },
+    { id: 'company', label: 'Empresa *', type: 'text', required: true, placeholder: 'Ej: Empresa S.A.', width: 'half' },
+    { id: 'email', label: 'Email *', type: 'email', required: true, placeholder: 'tu@correo.com', width: 'half' },
+    { id: 'phone', label: 'Teléfono *', type: 'tel', required: true, placeholder: '+54 ...', width: 'half' },
+    { id: 'agents', label: 'Cantidad de posiciones / agentes', type: 'text', required: false, placeholder: 'Ej: 50 agentes', width: 'full' },
+    {
+        id: 'service',
+        label: 'Servicio actual *',
+        type: 'select',
+        required: true,
+        options: [
+            { value: 'new', label: 'Busco implementar desde cero' },
+            { value: 'improve', label: 'Quiero mejorar mi solución actual' },
+            { value: 'crm', label: 'Necesito integración con CRM' }
+        ],
+        width: 'full'
+    },
+    { id: 'message', label: 'Comentarios adicionales', type: 'textarea', placeholder: 'Más detalles...', width: 'full' }
+];
 import infraHeroImage from '../img/servicesImages/call-center-hero.webp';
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -51,17 +73,17 @@ export const SpotlightCard = ({ children, className = "", spotlightColor = "rgba
    CUSTOM VISUALS FOR CALL CENTER FEATURES (LIGHT / FLUID MODE)
    ═══════════════════════════════════════════════════════════════════════ */
 
-// 2. GlobalSuite Recordings - Audio waves / Spectrogram (Indigo)
+// 2. GlobalSuite Recordings - Audio waves / Spectrogram (Rose)
 const RecordingsVisual = () => {
     const bars = Array.from({ length: 24 });
     return (
         <div className="absolute inset-0 flex items-center justify-center gap-[5px] overflow-hidden pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-indigo-200/40 blur-[90px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-rose-200/40 blur-[90px]" />
             <div className="flex items-end gap-[5px] h-32 relative z-10 px-8">
                 {bars.map((_, i) => (
                     <motion.div
                         key={i}
-                        className="w-2 rounded-t-full bg-gradient-to-t from-indigo-500 via-indigo-400 to-indigo-300 shadow-[0_0_15px_rgba(99,102,241,0.25)]"
+                        className="w-2 rounded-t-full bg-gradient-to-t from-rose-500 via-rose-400 to-rose-300 shadow-[0_0_15px_rgba(244,63,94,0.25)]"
                         initial={{ height: 10 }}
                         animate={{ height: [10, 20 + Math.random() * 80, 10] }}
                         transition={{ duration: 1 + Math.random() * 0.8, repeat: Infinity, ease: "easeInOut", delay: i * 0.05 }}
@@ -69,21 +91,21 @@ const RecordingsVisual = () => {
                 ))}
             </div>
             {/* Horizontal timeline axis */}
-            <div className="absolute top-1/2 left-[10%] right-[10%] h-px bg-indigo-500/20 mt-16" />
+            <div className="absolute top-1/2 left-[10%] right-[10%] h-px bg-rose-500/20 mt-16" />
         </div>
     );
 };
 
-// 3. GlobalSuite Stats - Animated Bar Chart with Floating Nodes (Amber)
+// 3. GlobalSuite Stats - Animated Bar Chart with Floating Nodes (Emerald)
 const StatsVisual = () => {
     const bars = [40, 75, 50, 95, 65, 85];
     return (
         <div className="absolute inset-0 flex items-end justify-between px-10 pb-16 pt-24 overflow-hidden pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-amber-200/40 blur-[80px] -z-10" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-emerald-200/40 blur-[80px] -z-10" />
 
             {/* Animated Grid Lines */}
             <div className="absolute inset-0 flex flex-col justify-between p-10 opacity-20 z-0">
-                {[1, 2, 3, 4, 5].map((i) => <div key={i} className="w-full h-px bg-amber-500 border-dashed border-b" />)}
+                {[1, 2, 3, 4, 5].map((i) => <div key={i} className="w-full h-px bg-emerald-500 border-dashed border-b" />)}
             </div>
 
             {/* Dynamic Curve Behind */}
@@ -91,7 +113,7 @@ const StatsVisual = () => {
                 <motion.path
                     d="M 10 90 Q 30 30, 50 60 T 90 20"
                     fill="none"
-                    stroke="rgba(245, 158, 11, 0.4)"
+                    stroke="rgba(16, 185, 129, 0.4)"
                     strokeWidth="3"
                     strokeLinecap="round"
                     animate={{ d: ["M 10 90 Q 30 30, 50 60 T 90 20", "M 10 80 Q 30 50, 50 40 T 90 10", "M 10 90 Q 30 30, 50 60 T 90 20"] }}
@@ -103,7 +125,7 @@ const StatsVisual = () => {
             {bars.map((height, i) => (
                 <motion.div
                     key={i}
-                    className="relative w-8 lg:w-10 bg-gradient-to-t from-amber-500 via-amber-400 to-amber-300 rounded-t-xl shadow-[0_0_20px_rgba(245,158,11,0.2)] z-10"
+                    className="relative w-8 lg:w-10 bg-gradient-to-t from-emerald-500 via-emerald-400 to-emerald-300 rounded-t-xl shadow-[0_0_20px_rgba(16,185,129,0.2)] z-10"
                     initial={{ height: 0, opacity: 0 }}
                     whileInView={{ height: `${height}%`, opacity: 1 }}
                     viewport={{ once: true, amount: 0.2, margin: "100px" }}
@@ -115,12 +137,12 @@ const StatsVisual = () => {
 
             {/* Floating Data Card */}
             <motion.div
-                className="absolute top-[15%] right-[10%] bg-white/90 backdrop-blur-xl rounded-2xl border border-amber-200/80 p-5 shadow-[0_15px_40px_rgba(245,158,11,0.12)] z-20 flex items-center gap-4"
+                className="absolute top-[15%] right-[10%] bg-white/90 backdrop-blur-xl rounded-2xl border border-emerald-200/80 p-5 shadow-[0_15px_40px_rgba(16,185,129,0.12)] z-20 flex items-center gap-4"
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             >
                 <motion.div
-                    className="w-10 h-10 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-500 shadow-inner"
+                    className="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-500 shadow-inner"
                     animate={{ rotate: [0, 10, -10, 0] }}
                     transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
                 >
@@ -135,10 +157,10 @@ const StatsVisual = () => {
     );
 };
 
-// 4. GlobalSuite Switchboard - Isometric Control Panel (Emerald)
+// 4. GlobalSuite Switchboard - Isometric Control Panel (Blue)
 const SwitchboardVisual = () => (
     <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-emerald-200/50 blur-[80px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full bg-blue-200/50 blur-[80px]" />
 
         {/* Abstract dashboard wireframes in isometric view */}
         <motion.div
@@ -146,8 +168,8 @@ const SwitchboardVisual = () => (
             style={{ transform: 'rotateX(60deg) rotateZ(-45deg)' }}
         >
             {/* Base Grid */}
-            <div className="absolute inset-0 border border-emerald-300/40 rounded-xl bg-white/60 backdrop-blur-sm shadow-[0_20px_40px_rgba(16,185,129,0.05)]"
-                style={{ backgroundImage: 'linear-gradient(rgba(16,185,129,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.1) 1px, transparent 1px)', backgroundSize: '20px 20px' }}
+            <div className="absolute inset-0 border border-blue-300/40 rounded-xl bg-white/60 backdrop-blur-sm shadow-[0_20px_40px_rgba(59,130,246,0.05)]"
+                style={{ backgroundImage: 'linear-gradient(rgba(59,130,246,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.1) 1px, transparent 1px)', backgroundSize: '20px 20px' }}
             />
             {/* Floating Panels */}
             {[
@@ -157,17 +179,17 @@ const SwitchboardVisual = () => (
             ].map((panel, i) => (
                 <motion.div
                     key={i}
-                    className="absolute border border-sky-300/40 rounded-xl bg-white/90 backdrop-blur-md shadow-[0_20px_40px_rgba(14,165,233,0.15)] flex items-center justify-center overflow-hidden"
+                    className="absolute border border-blue-300/40 rounded-xl bg-white/90 backdrop-blur-md shadow-[0_20px_40px_rgba(59,130,246,0.15)] flex items-center justify-center overflow-hidden"
                     style={{ width: panel.w, height: panel.h, top: panel.t, left: panel.l, transform: `translateZ(${panel.z}px)` }}
                     animate={{ transform: [`translateZ(${panel.z}px)`, `translateZ(${panel.z + 15}px)`, `translateZ(${panel.z}px)`] }}
                     transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: panel.delay }}
                 >
-                    <div className="w-1/2 h-1/2 rounded bg-emerald-400/20 animate-pulse" />
+                    <div className="w-1/2 h-1/2 rounded bg-blue-400/20 animate-pulse" />
                 </motion.div>
             ))}
             {/* Scanning line */}
             <motion.div
-                className="absolute inset-x-0 h-1 bg-emerald-400/60 shadow-[0_0_15px_rgba(52,211,153,0.5)]"
+                className="absolute inset-x-0 h-1 bg-blue-400/60 shadow-[0_0_15px_rgba(96,165,250,0.5)]"
                 animate={{ top: ['0%', '100%', '0%'] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
                 style={{ transform: 'translateZ(70px)' }}
@@ -180,50 +202,50 @@ const featureSectionsData = [
     {
         label: 'Gestión de Grabaciones',
         title: 'GlobalSuite Recordings',
-        description: 'Mantenga organizada su fonoteca de llamadas de manera profesional, segura y automatizada con almacenamiento en la nube en tiempo real.',
+        description: 'Agregue información útil a sus grabaciones: separe por equipos, asigne banderas, referencias y notas. Convierta automáticamente de WAV a MP3 y mueva a almacenamiento en red vía FTP.',
         bullets: [
-            'Cifrado End-to-End: Seguridad total de interacciones.',
-            'Compresión Inteligente: Reducción drástica de espacio.',
+            'Informes PDF Interactivos: Exportación para uso offline.',
+            'Gestión de Almacenamiento: Conversión WAV a MP3 y FTP.',
             'Políticas de Retención: Eliminación automática programada.'
         ],
         Visual: RecordingsVisual,
         icon: Mic,
-        colorClass: 'text-indigo-600',
-        bgClass: 'bg-indigo-50',
-        borderClass: 'border-indigo-300',
-        spotlightColor: 'rgba(99,102,241,0.15)',
+        colorClass: 'text-rose-600',
+        bgClass: 'bg-rose-50',
+        borderClass: 'border-rose-300',
+        spotlightColor: 'rgba(225,29,72,0.15)',
     },
     {
         label: 'Estadísticas e Informes',
         title: 'GlobalSuite Stats',
-        description: 'Visualice métricas clave al instante. Informes completos basados en datos reales para la toma de decisiones gerenciales en el día a día.',
+        description: 'Múltiples informes para medir su centro de llamadas y tomar las decisiones correctas. Consultas ultrarrápidas y rastreo de llamadas por eventos y recorrido.',
         bullets: [
-            'Consultas Ultrarrápidas: Motor de base de datos optimizado.',
-            'Exportación Versátil: Generación en CSV, Excel o PDF.',
-            'KPIs en Vivo: Abandono, SLA y tiempos de permanencia.'
+            'Métricas Completas: Tráfico, agentes, llamadas y colas.',
+            'Consultas Ultrarrápidas: Datos al instante sin uso excesivo de recursos.',
+            'Exportación Universal: Todos los informes en Excel, CSV o PDF.'
         ],
         Visual: StatsVisual,
         icon: BarChart3,
-        colorClass: 'text-amber-600',
-        bgClass: 'bg-amber-50',
-        borderClass: 'border-amber-300',
-        spotlightColor: 'rgba(245,158,11,0.15)',
-    },
-    {
-        label: 'Supervisión en Tiempo Real',
-        title: 'GlobalSuite Switchboard',
-        description: 'La torre de control definitiva. Gestión táctica de extensiones, colas y agentes en vivo desde una única interfaz inmersiva.',
-        bullets: [
-            'Spy & Whisper: Asistencia silenciosa a agentes.',
-            'Mando Centralizado: Transferencias y desconexiones remotas.',
-            'Wallboards Dinámicos: Pantallas de estado para el equipo.'
-        ],
-        Visual: SwitchboardVisual,
-        icon: Monitor,
         colorClass: 'text-emerald-600',
         bgClass: 'bg-emerald-50',
         borderClass: 'border-emerald-300',
         spotlightColor: 'rgba(16,185,129,0.15)',
+    },
+    {
+        label: 'Supervisión en Tiempo Real',
+        title: 'GlobalSuite Switchboard',
+        description: 'La torre de control definitiva. Administre extensiones, telefónicas interactivas, realice seguimiento de llamadas por eventos y vea el recorrido exacto de cada interacción.',
+        bullets: [
+            'Spy and Whisper: Coaching silencioso y asistencia de supervisor.',
+            'Gestión Dinámica: Transferencias y control interactivo.',
+            'Control Total: Widgets para extensiones, colas y parqueos.'
+        ],
+        Visual: SwitchboardVisual,
+        icon: Monitor,
+        colorClass: 'text-blue-600',
+        bgClass: 'bg-blue-50',
+        borderClass: 'border-blue-300',
+        spotlightColor: 'rgba(37,99,235,0.15)',
     }
 ];
 
@@ -255,7 +277,7 @@ const CallCenter = () => {
             <div className="relative z-10 flex flex-col">
 
                 {/* ──────────── LIGHT HERO (LEFT ALIGNED - LIKE NOSOTROS) ──────────── */}
-                <section className="relative w-full pt-32 pb-16 md:pt-48 md:pb-24 px-6 overflow-hidden border-b border-slate-200">
+                <section className="relative w-full pt-32 pb-16 md:pt-48 md:pb-24 px-6 overflow-hidden ">
                     <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0 pointer-events-none z-0">
                         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-slate-100/50 via-white/0 to-white/0" />
                     </motion.div>
@@ -325,7 +347,7 @@ const CallCenter = () => {
                 </section>
 
                 {/* ──────────── FLUID STORYTELLING LAYOUT (LIGHT MODE) ──────────── */}
-                <section className="relative py-20 border-t border-slate-100/0">
+                <section className="relative py-20  ">
                     <div className="max-w-6xl mx-auto px-6 relative z-10">
 
                         {/* ──────────── INTRO: PLATAFORMA INTEGRAL (CENTERED) ──────────── */}
@@ -515,6 +537,7 @@ const CallCenter = () => {
                         }
                         description="Contactanos y recibí asesoramiento técnico personalizado. Construyamos la infraestructura de comunicación que tu empresa necesita para maximizar la productividad."
                         buttonText="Hablar con un Especialista"
+                        fields={CALLCENTER_FORM_FIELDS}
                     />
                 </div>
 

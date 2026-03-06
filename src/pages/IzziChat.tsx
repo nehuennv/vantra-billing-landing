@@ -9,6 +9,27 @@ import {
 import { useContactStore } from '../store/useContactStore';
 import { Badge } from '../components/ui/Badge';
 import BottomCTA from '../components/sections/BottomCTA';
+import type { FormField } from '../components/sections/BottomCTA';
+
+const IZZICHAT_FORM_FIELDS: FormField[] = [
+    { id: 'name', label: 'Nombre y apellido *', type: 'text', required: true, placeholder: 'Tu nombre', width: 'half' },
+    { id: 'company', label: 'Empresa / Organismo *', type: 'text', required: true, placeholder: 'Ej: Municipalidad o Empresa S.A.', width: 'half' },
+    { id: 'email', label: 'Email *', type: 'email', required: true, placeholder: 'tu@correo.com', width: 'half' },
+    { id: 'phone', label: 'Teléfono *', type: 'tel', required: true, placeholder: '+54 ...', width: 'half' },
+    {
+        id: 'motivo',
+        label: 'Motivo de consulta *',
+        type: 'select',
+        required: true,
+        options: [
+            { value: 'ventas', label: 'Ventas' },
+            { value: 'soporte', label: 'Soporte Técnico' },
+            { value: 'demo', label: 'Solicitar Demo' }
+        ],
+        width: 'full'
+    },
+    { id: 'message', label: 'Comentarios adicionales', type: 'textarea', placeholder: '¿En qué podemos ayudarte?', width: 'full' }
+];
 import izziHeroImage from '../img/servicesImages/izzichat.webp'; // Placeholder, ideally we would have an izzichat specific image, using call-center for now as it fits.
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -983,6 +1004,7 @@ const IzziChat = () => {
                         }
                         description="Descubrí cómo la inteligencia artificial y la omnicanalidad pueden reducir tus costos operativos y aumentar exponencialmente la satisfacción de tus usuarios."
                         buttonText="Solicitar Demo Personalizada"
+                        fields={IZZICHAT_FORM_FIELDS}
                     />
                 </div>
 

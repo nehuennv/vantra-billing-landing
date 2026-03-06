@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -14,16 +14,30 @@ import CallCenter from './pages/CallCenter';
 import CentralVirtual from './pages/CentralVirtual';
 import Infraestructura from './pages/Infraestructura';
 import IzziChat from './pages/IzziChat';
+import SoporteTecnico from './pages/SoporteTecnico';
 import { HelmetProvider } from 'react-helmet-async';
 import { SplashScreen } from './components/ui/SplashScreen';
 
+
 function PageTransition({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+
   return (
     <motion.div
+      key={pathname}
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      onAnimationStart={(definition) => {
+        // As soon as the new page starts entering, forcefully reset scroll
+        if (definition === "animate") {
+          window.scrollTo(0, 0);
+          if ((window as any).lenis) {
+            (window as any).lenis.scrollTo(0, { immediate: true, force: true });
+          }
+        }
+      }}
     >
       {children}
     </motion.div>
@@ -34,11 +48,20 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence
+      mode="wait"
+      onExitComplete={() => {
+        window.scrollTo(0, 0);
+        if ((window as any).lenis) {
+          (window as any).lenis.scrollTo(0, { immediate: true, force: true });
+        }
+      }}
+    >
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
         <Route path="/call-center" element={<PageTransition><CallCenter /></PageTransition>} />
         <Route path="/central-virtual" element={<PageTransition><CentralVirtual /></PageTransition>} />
+        <Route path="/soporte-tecnico" element={<PageTransition><SoporteTecnico /></PageTransition>} />
         <Route path="/infraestructura" element={<PageTransition><Infraestructura /></PageTransition>} />
         <Route path="/conectividad" element={<PageTransition><Conectividad /></PageTransition>} />
         <Route path="/cloud" element={<PageTransition><Cloud /></PageTransition>} />
@@ -58,9 +81,20 @@ function App() {
 
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.08 });
-    const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-    return () => lenis.destroy();
+    (window as any).lenis = lenis;
+    let animationFrameId: number;
+
+    const raf = (time: number) => {
+      lenis.raf(time);
+      animationFrameId = requestAnimationFrame(raf);
+    };
+    animationFrameId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      lenis.destroy();
+      delete (window as any).lenis;
+    };
   }, []);
 
   useEffect(() => {

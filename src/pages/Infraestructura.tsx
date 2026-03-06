@@ -5,6 +5,30 @@ import { ArrowRight, ShieldCheck, Network, Camera, Wifi, Phone, Code2, Cable, Ch
 import { useContactStore } from '../store/useContactStore';
 import { Badge } from '../components/ui/Badge';
 import BottomCTA from '../components/sections/BottomCTA';
+import type { FormField } from '../components/sections/BottomCTA';
+
+const INFRA_FORM_FIELDS: FormField[] = [
+    { id: 'name', label: 'Nombre y apellido *', type: 'text', required: true, placeholder: 'Tu nombre', width: 'half' },
+    { id: 'company', label: 'Empresa *', type: 'text', required: true, placeholder: 'Ej: Empresa S.A.', width: 'half' },
+    { id: 'email', label: 'Email *', type: 'email', required: true, placeholder: 'tu@correo.com', width: 'half' },
+    { id: 'phone', label: 'Teléfono *', type: 'tel', required: true, placeholder: '+54 ...', width: 'half' },
+    {
+        id: 'project_type',
+        label: 'Tipo de proyecto *',
+        type: 'select',
+        required: true,
+        options: [
+            { value: 'cableado', label: 'Cableado Estructurado' },
+            { value: 'fibra', label: 'Fibra Óptica / Tendido' },
+            { value: 'datacenter', label: 'Centro de Datos' },
+            { value: 'obras', label: 'Obras Civiles / Mástiles' },
+            { value: 'otro', label: 'Otro' }
+        ],
+        width: 'half'
+    },
+    { id: 'size', label: 'Tamaño estimado / Metros', type: 'text', required: false, placeholder: 'Ej: 1000 mts', width: 'half' },
+    { id: 'message', label: 'Comentarios adicionales', type: 'textarea', placeholder: 'Más detalles...', width: 'full' }
+];
 import infraHeroImage from '../img/servicesImages/infraestructure-hero.png';
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -504,6 +528,7 @@ const Infraestructura = () => {
                         }
                         description="Contactanos y recibí asesoramiento técnico especializado en relevamiento e instalación de redes corporativas."
                         buttonText="Hablar con un Especialista"
+                        fields={INFRA_FORM_FIELDS}
                     />
                 </div>
 
