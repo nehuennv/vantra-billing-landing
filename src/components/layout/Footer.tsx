@@ -167,8 +167,8 @@ const Footer = () => {
                 <div className="pt-8 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
                     <p>© {new Date().getFullYear()} GlobalTech. Todos los derechos reservados.</p>
                     <div className="flex items-center gap-6">
-                        <a href="https://vantra.tech" target="_blank" rel="noopener noreferrer" className="hover:text-brand transition-colors flex items-center gap-1.5">
-                            Desarrollado por <span className="font-semibold text-white">Vantra</span>
+                        <a href="https://vantradigital.com/" target="_blank" rel="noopener noreferrer" className="text-[#ECF247] hover:opacity-80 transition-opacity flex items-center gap-1.5 font-medium">
+                            Desarrollado por VANTRA
                         </a>
                     </div>
                 </div>
