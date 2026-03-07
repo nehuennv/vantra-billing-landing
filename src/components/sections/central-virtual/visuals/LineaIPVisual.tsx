@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { motion } from 'framer-motion';
 import { Phone, Cloud, BellOff, Voicemail } from 'lucide-react';
 

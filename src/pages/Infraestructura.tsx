@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, ShieldCheck, Network, Camera, Wifi, Phone, Code2, Cable, CheckCircle2, Flame, TrendingUp } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Network, Camera, Wifi, Phone, Cable, CheckCircle2, Flame, TrendingUp } from 'lucide-react';
 import { useContactStore } from '../store/useContactStore';
 import { Badge } from '../components/ui/Badge';
 import BottomCTA from '../components/sections/BottomCTA';

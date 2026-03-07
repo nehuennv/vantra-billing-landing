@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { Terminal, ShieldCheck, Zap, Activity, CheckCircle2, ChevronRight, Cpu, Radio, Wifi } from 'lucide-react';
+import { Terminal, ShieldCheck, Zap, Activity, CheckCircle2, Cpu, Radio, Wifi } from 'lucide-react';
 
 // Variantes para orquestar la lista de logs con un efecto de entrada fluido y profesional
 const logItemVariants: Variants = {
@@ -136,10 +136,10 @@ const TerminalVisual = () => {
                                 </div>
 
                                 <div className={`flex-1 ${log.type === 'command'
-                                        ? 'text-slate-900 font-bold'
-                                        : log.type === 'system'
-                                            ? 'text-slate-400 text-[11px] uppercase tracking-wider bg-slate-50 px-2 py-0.5 rounded border border-slate-100'
-                                            : 'text-slate-600 font-medium'
+                                    ? 'text-slate-900 font-bold'
+                                    : log.type === 'system'
+                                        ? 'text-slate-400 text-[11px] uppercase tracking-wider bg-slate-50 px-2 py-0.5 rounded border border-slate-100'
+                                        : 'text-slate-600 font-medium'
                                     }`}>
                                     {log.text}
                                     {log.highlight && (

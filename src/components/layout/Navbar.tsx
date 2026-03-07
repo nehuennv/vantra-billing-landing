@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type Transition } from 'framer-motion';
 import { Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
 
 // Curva de animación "Premium" (Expo Out)
-const smoothTransition = { duration: 0.4, ease: [0.16, 1, 0.3, 1] };
+const smoothTransition: Transition = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
