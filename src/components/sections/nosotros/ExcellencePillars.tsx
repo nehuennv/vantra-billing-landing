@@ -50,7 +50,7 @@ const ExcellencePillars = () => {
     };
 
     return (
-        <section className="py-32 relative overflow-hidden bg-white">
+        <section className="py-32 relative overflow-hidden ">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
             <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
@@ -97,10 +97,10 @@ const ExcellencePillars = () => {
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activePillar}
-                                initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
-                                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                                exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
-                                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                                initial={{ opacity: 0, scale: 0.9, y: 20, filter: 'blur(15px)' }}
+                                animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+                                exit={{ opacity: 0, scale: 1.1, y: -20, filter: 'blur(15px)' }}
+                                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                                 className="w-full h-full"
                             >
                                 {renderVisual(activePillar)}
@@ -112,56 +112,80 @@ const ExcellencePillars = () => {
                     </motion.div>
 
                     {/* Lista Interactiva de Pilares */}
-                    <div className="w-full lg:w-5/12 flex flex-col gap-5">
+                    <div className="w-full lg:w-5/12 flex flex-col gap-4">
                         {PILLARS.map((pillar, idx) => {
                             const isActive = activePillar === pillar.id;
                             return (
                                 <motion.div
                                     key={pillar.id}
-                                    initial={{ opacity: 0, x: 30 }}
+                                    initial={{ opacity: 0, x: 20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: 0.1 * idx, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                                    transition={{
+                                        delay: 0.1 * idx,
+                                        duration: 0.8,
+                                        ease: [0.16, 1, 0.3, 1]
+                                    }}
                                     onClick={() => setActivePillar(pillar.id)}
-                                    className={`relative cursor-pointer rounded-[2rem] p-8 transition-all duration-500 group ${isActive
-                                            ? 'bg-slate-50 border border-slate-200 shadow-sm'
-                                            : 'hover:bg-slate-50/50 border border-transparent'
+                                    className={`relative cursor-pointer rounded-[2rem] p-6 lg:p-8 transition-all duration-500 group overflow-hidden ${isActive
+                                        ? 'bg-slate-50 shadow-sm'
+                                        : 'hover:bg-slate-50/50'
                                         }`}
                                 >
                                     {isActive && (
                                         <motion.div
                                             layoutId="activePillarIndicator"
-                                            className="absolute inset-0 border-2 border-brand/20 rounded-[2rem] pointer-events-none"
+                                            className="absolute inset-0 border border-brand/20 rounded-[2rem] pointer-events-none"
                                             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                                         />
                                     )}
 
-                                    <div className="flex gap-8 items-start relative z-10">
-                                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-500 ${isActive
-                                                ? 'bg-white border border-slate-200 text-brand shadow-md scale-110'
-                                                : 'bg-slate-100 text-slate-400 group-hover:text-slate-600'
-                                            }`}>
+                                    {/* Active background glow */}
+                                    <AnimatePresence>
+                                        {isActive && (
+                                            <motion.div
+                                                initial={{ opacity: 0, scale: 0.8 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                exit={{ opacity: 0, scale: 1.1 }}
+                                                className="absolute -right-20 -top-20 w-64 h-64 bg-brand/5 blur-[80px] rounded-full pointer-events-none"
+                                            />
+                                        )}
+                                    </AnimatePresence>
+
+                                    <div className="flex gap-6 lg:gap-8 items-start relative z-10">
+                                        <motion.div
+                                            animate={{
+                                                scale: isActive ? 1.1 : 1,
+                                                rotate: isActive ? 5 : 0
+                                            }}
+                                            className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-500 ${isActive
+                                                ? 'bg-white border border-slate-200 text-brand shadow-md'
+                                                : 'bg-slate-100 text-slate-400 group-hover:bg-white group-hover:border-slate-200 group-hover:text-slate-600'
+                                                }`}
+                                        >
                                             {pillar.icon}
-                                        </div>
-                                        <div className="pt-1">
-                                            <h3 className={`text-xl lg:text-2xl font-bold mb-3 transition-colors duration-500 ${isActive ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-700'
+                                        </motion.div>
+
+                                        <div className="pt-1 flex-1">
+                                            <h3 className={`text-xl lg:text-2xl font-bold mb-2 transition-colors duration-500 ${isActive ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-700'
                                                 }`}>
                                                 {pillar.title}
                                             </h3>
-                                            <p className={`text-sm lg:text-base leading-relaxed font-medium transition-colors duration-500 ${isActive ? 'text-slate-600' : 'text-slate-400'
-                                                }`}>
-                                                {pillar.description}
-                                            </p>
-                                        </div>
-                                    </div>
 
-                                    {/* Small arrow indicator */}
-                                    <div className={`absolute right-8 top-1/2 -translate-y-1/2 transition-all duration-500 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-                                        }`}>
-                                        <div className="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center shadow-lg shadow-brand/20">
-                                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                                                <path d="M5 12h14m-7-7l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
+                                            <motion.div
+                                                initial={false}
+                                                animate={{
+                                                    height: isActive ? 'auto' : '0px',
+                                                    opacity: isActive ? 1 : 0,
+                                                    marginTop: isActive ? 4 : 0
+                                                }}
+                                                className="overflow-hidden"
+                                                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                                            >
+                                                <p className="text-sm lg:text-base leading-relaxed font-medium text-slate-600">
+                                                    {pillar.description}
+                                                </p>
+                                            </motion.div>
                                         </div>
                                     </div>
                                 </motion.div>
