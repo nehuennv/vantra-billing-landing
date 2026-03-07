@@ -223,7 +223,7 @@ const Infraestructura = () => {
                                     initial={{ opacity: 0, y: 15 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.1 }}
-                                    className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
                                 >
                                     Telecomunicaciones Rápidas y Fluidas<br className="hidden lg:block" /> para <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">tu Empresa.</span>
                                 </motion.h1>
@@ -259,7 +259,7 @@ const Infraestructura = () => {
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.6, delay: 0.3 }}
-                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto md:h-[450px]"
+                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto h-[300px] md:h-[450px]"
                             >
                                 <div className="absolute inset-0 bg-slate-100 rounded-3xl overflow-hidden border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] flex items-center justify-center group/hero bg-white">
                                     <img
@@ -276,7 +276,7 @@ const Infraestructura = () => {
 
                 {/* ──────────── INTRO: PROPUESTA DE VALOR ──────────── */}
                 {/* ──────────── INTRO: PROPUESTA DE VALOR ──────────── */}
-                <section className="relative py-24 border-t border-slate-100/0">
+                <section className="relative py-16 md:py-24 border-t border-slate-100/0">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-16">
                             <Badge delay={0.1} className="mb-4">
@@ -288,7 +288,7 @@ const Infraestructura = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.2, margin: "100px" }}
                                 transition={{ duration: 0.5, delay: 0.2 }}
-                                className="text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15] mb-6"
+                                className="text-3xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15] mb-6"
                             >
                                 ¿Por qué elegir la infraestructura de Globaltech?
                             </motion.h2>
@@ -351,17 +351,17 @@ const Infraestructura = () => {
                 </section>
 
                 {/* ──────────── CONSOLIDATED BLOCK: OBRAS CIVILES & STATS ──────────── */}
-                <section className="relative py-24 mb-10 w-full overflow-hidden">
+                <section className="relative py-16 md:py-24 mb-10 w-full overflow-hidden">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(14,165,233,0.03)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
                     <div className="absolute inset-0  pointer-events-none" />
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <SpotlightCard
                             spotlightColor="rgba(14, 165, 233, 0.12)"
-                            className="w-full flex flex-col bg-white/60 backdrop-blur-2xl border border-slate-200/80 rounded-[3rem] shadow-[0_8px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_60px_-10px_rgba(14,165,233,0.12)] transition-all duration-500 overflow-hidden group/main"
+                            className="w-full flex flex-col bg-white/60 backdrop-blur-2xl border border-slate-200/80 rounded-[2rem] sm:rounded-[3rem] shadow-[0_8px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_60px_-10px_rgba(14,165,233,0.12)] transition-all duration-500 overflow-hidden group/main"
                         >
                             {/* TOP HALF: Obras Civiles Content & Visual */}
-                            <div className="flex flex-col lg:flex-row items-center gap-12 p-8 lg:p-16 border-b border-slate-200/50">
+                            <div className="flex flex-col lg:flex-row items-center gap-12 p-6 sm:p-10 lg:p-16 border-b border-slate-200/50">
                                 {/* Text Sidebar */}
                                 <motion.div
                                     className="w-full lg:w-1/2 relative z-10"
@@ -371,7 +371,7 @@ const Infraestructura = () => {
                                     transition={{ duration: 0.8 }}
                                 >
                                     <Badge className="mb-6 bg-slate-100 border-slate-200">Obras Civiles y Despliegue</Badge>
-                                    <h3 className="text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.1] mb-6">
+                                    <h3 className="text-3xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.1] mb-6">
                                         Despliegue de <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">Infraestructura</span>
                                     </h3>
                                     <p className="text-slate-600 text-lg leading-relaxed mb-8">
@@ -396,7 +396,7 @@ const Infraestructura = () => {
 
                                 {/* Visual Canvas Container */}
                                 <motion.div
-                                    className="w-full lg:w-1/2 aspect-[4/3] rounded-[2.5rem] overflow-hidden border border-slate-200/60 shadow-inner relative bg-slate-100/30"
+                                    className="w-full lg:w-1/2 aspect-square sm:aspect-video lg:aspect-[4/3] rounded-[2.5rem] overflow-hidden border border-slate-200/60 shadow-inner relative bg-slate-100/30"
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     viewport={{ once: true }}
@@ -408,7 +408,7 @@ const Infraestructura = () => {
                             </div>
 
                             {/* BOTTOM HALF: Stats / Excellence Guarantee */}
-                            <div className="relative z-10 p-8 lg:p-12 lg:px-16 bg-slate-50/50">
+                            <div className="relative z-10 p-6 sm:p-10 lg:p-16 bg-slate-50/50">
                                 <motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
@@ -439,7 +439,7 @@ const Infraestructura = () => {
                                             transition={{ duration: 0.5, delay: idx * 0.1 }}
                                             className="flex flex-col items-center lg:items-start text-center lg:text-left py-6 sm:py-0 px-4 group/stat"
                                         >
-                                            <div className="text-4xl md:text-5xl lg:text-5xl font-display font-extrabold text-slate-900 mb-2 tracking-tighter group-hover/stat:scale-105 transition-transform duration-500 drop-shadow-sm origin-left">
+                                            <div className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 mb-2 tracking-tighter group-hover/stat:scale-105 transition-transform duration-500 drop-shadow-sm origin-left">
                                                 {stat.value}
                                             </div>
                                             <div className="text-slate-500 text-sm font-medium leading-relaxed group-hover/stat:text-brand transition-colors duration-300">
@@ -454,7 +454,7 @@ const Infraestructura = () => {
                 </section>
 
                 {/* ──────────── GRID DE SERVICIOS (SOLUCIONES CORPORATIVAS) ──────────── */}
-                <section className="py-24 relative overflow-hidden">
+                <section className="py-16 md:py-24 relative overflow-hidden">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -462,7 +462,7 @@ const Infraestructura = () => {
                             viewport={{ once: true, amount: 0.2, margin: "100px" }}
                             className="text-center mb-16 relative"
                         >
-                            <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
+                            <h3 className="text-2xl sm:text-3xl lg:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
                                 Soluciones Corporativas de <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">Alto Rendimiento</span>
                             </h3>
                         </motion.div>

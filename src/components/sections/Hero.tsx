@@ -34,7 +34,7 @@ const Hero = () => {
                 initial="hidden"
                 animate="visible"
                 variants={variants}
-                className="relative font-display font-bold tracking-tight text-slate-900 text-6xl md:text-[5.5rem] leading-[1.05] max-w-4xl"
+                className="relative font-display font-bold tracking-tight text-slate-900 text-5xl sm:text-6xl md:text-[5.5rem] leading-[1.05] max-w-4xl"
             >
                 El núcleo de{' '}
                 <span className="bg-gradient-to-r from-brand to-brand-dark bg-clip-text text-transparent">tu operación digital.</span>
@@ -58,18 +58,18 @@ const Hero = () => {
                 initial="hidden"
                 animate="visible"
                 variants={variants}
-                className="relative mt-10 flex flex-col sm:flex-row items-center gap-4"
+                className="relative mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto px-4 sm:px-0"
             >
                 <a
                     href="/contacto"
-                    className="group inline-flex items-center gap-2 bg-brand text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-brand/30 hover:bg-brand-dark transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/40"
+                    className="group inline-flex items-center justify-center gap-2 bg-brand text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-brand/30 hover:bg-brand-dark transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/40 w-full sm:w-auto"
                 >
                     Agendar Asesoría
                     <ArrowRight size={18} className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
                 </a>
                 <a
                     href="/conectividad"
-                    className="inline-flex items-center gap-2 bg-white text-slate-900 font-semibold px-7 py-3.5 rounded-full border border-slate-200 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 font-semibold px-7 py-3.5 rounded-full border border-slate-200 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md w-full sm:w-auto"
                 >
                     Ver Soluciones
                 </a>

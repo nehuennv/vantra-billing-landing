@@ -29,13 +29,13 @@ const EcosistemaSection = () => (
                 <Badge showPulse={false} className="mb-6 uppercase tracking-[0.2em] text-xs">
                     Ecosistema
                 </Badge>
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-slate-900 tracking-tight mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 tracking-tight mb-6">
                     Dos mundos.{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-400">
                         Una infraestructura implacable.
                     </span>
                 </h2>
-                <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+                <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto">
                     Ya sea que dirijas una corporación global o alimentes tu propia red ISP, adaptamos la tecnología a tu máxima exigencia.
                 </p>
             </motion.div>
@@ -44,10 +44,10 @@ const EcosistemaSection = () => (
             <div className="flex flex-col divide-y divide-slate-100">
 
                 {/* Fase 1: Corporativo */}
-                <div className="flex flex-col md:flex-row gap-12 lg:gap-16 items-center py-12 md:py-16">
+                <div className="flex flex-col-reverse lg:flex-row gap-12 lg:gap-16 items-center py-12 md:py-16">
                     {/* Text Side (Left) */}
                     <motion.div
-                        className="w-full md:w-1/2"
+                        className="w-full lg:w-1/2"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2, margin: "100px" }}
@@ -56,7 +56,7 @@ const EcosistemaSection = () => (
                         <motion.span variants={fadeInVariant} className="inline-block text-xs font-semibold uppercase tracking-widest text-brand">
                             Fase 1: Corporativo
                         </motion.span>
-                        <motion.h3 variants={fadeInVariant} className="mt-3 text-3xl font-display font-bold text-slate-900 leading-snug">
+                        <motion.h3 variants={fadeInVariant} className="mt-3 text-2xl sm:text-3xl font-display font-bold text-slate-900 leading-snug">
                             "Para empresas que consideran el 'tiempo de inactividad' como una palabra prohibida."
                         </motion.h3>
 
@@ -83,7 +83,7 @@ const EcosistemaSection = () => (
 
                     {/* Visual Side (Right) */}
                     <motion.div
-                        className="w-full md:w-1/2"
+                        className="w-full lg:w-1/2"
                         initial={{ opacity: 0, scale: 0.94 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, amount: 0.2, margin: "100px" }}
@@ -96,10 +96,10 @@ const EcosistemaSection = () => (
                 </div>
 
                 {/* Fase 2: Proveedores ISP */}
-                <div className="flex flex-col md:flex-row-reverse gap-12 lg:gap-16 items-center py-12 md:py-16">
+                <div className="flex flex-col-reverse lg:flex-row-reverse gap-12 lg:gap-16 items-center py-12 md:py-16">
                     {/* Text Side (Right) */}
                     <motion.div
-                        className="w-full md:w-1/2"
+                        className="w-full lg:w-1/2"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, margin: '-80px' }}
@@ -108,7 +108,7 @@ const EcosistemaSection = () => (
                         <motion.span variants={fadeInVariant} className="inline-block text-xs font-semibold uppercase tracking-widest text-brand">
                             Fase 2: Proveedores ISP
                         </motion.span>
-                        <motion.h3 variants={fadeInVariant} className="mt-3 text-3xl font-display font-bold text-slate-900 leading-snug">
+                        <motion.h3 variants={fadeInVariant} className="mt-3 text-2xl sm:text-3xl font-display font-bold text-slate-900 leading-snug">
                             "Para ISPs que necesitan un backbone de acero para sostener a sus propios clientes."
                         </motion.h3>
 
@@ -135,7 +135,7 @@ const EcosistemaSection = () => (
 
                     {/* Visual Side (Left) */}
                     <motion.div
-                        className="w-full md:w-1/2"
+                        className="w-full lg:w-1/2"
                         initial={{ opacity: 0, scale: 0.94 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, amount: 0.2, margin: "100px" }}

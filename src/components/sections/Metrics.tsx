@@ -72,7 +72,7 @@ const SpotlightCard = ({ children, delay }: { children: React.ReactNode, delay: 
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             // Cristal translúcido sin fondo blanco rígido
-            className="group relative flex flex-col items-center p-8 rounded-[2rem] backdrop-blur-xl border border-slate-200/60 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.1)] transition-all duration-500"
+            className="group relative flex flex-col items-center p-6 sm:p-8 rounded-[2rem] backdrop-blur-xl border border-slate-200/60 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.1)] transition-all duration-500"
         >
             {/* El resplandor que sigue al mouse */}
             <div

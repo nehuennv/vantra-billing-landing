@@ -16,10 +16,10 @@ const DecisionEstrategica = () => {
                 >
                     Decisión Estratégica
                 </motion.div>
-                <h3 className="text-3xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight mb-4">
+                <h3 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight mb-4">
                     ¿Reparar o <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">Evolucionar?</span>
                 </h3>
-                <p className="text-slate-500 text-lg max-w-3xl mx-auto">
+                <p className="text-slate-500 text-base md:text-lg max-w-3xl mx-auto">
                     Si tu central actual falla frecuentemente o los repuestos son difíciles de conseguir, es el momento ideal para modernizarte. Compará los beneficios de dar el salto tecnológico con Globaltech.
                 </p>
             </div>
@@ -33,7 +33,7 @@ const DecisionEstrategica = () => {
 
                         {/* ── LEFT HALF: Central Convencional (Legacy) ── */}
                         <motion.div
-                            className="w-full lg:w-1/2 p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-slate-900 relative overflow-hidden"
+                            className="w-full lg:w-1/2 p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-slate-900 relative overflow-hidden"
                             initial={{ opacity: 0, x: -30 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, amount: 0.15 }}
@@ -54,7 +54,7 @@ const DecisionEstrategica = () => {
                                     Central Convencional
                                 </motion.div>
 
-                                <h3 className="text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-white leading-[1.1] mb-5 tracking-tight">
+                                <h3 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-white leading-[1.1] mb-5 tracking-tight">
                                     Tecnología <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Legacy</span>
                                 </h3>
 
@@ -87,7 +87,7 @@ const DecisionEstrategica = () => {
 
                         {/* ── RIGHT HALF: Nueva Telefonía IP / Virtual ── */}
                         <motion.div
-                            className="w-full lg:w-1/2 p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-gradient-to-br from-white via-sky-50/30 to-emerald-50/20 relative overflow-hidden"
+                            className="w-full lg:w-1/2 p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-gradient-to-br from-white via-sky-50/30 to-emerald-50/20 relative overflow-hidden"
                             initial={{ opacity: 0, x: 30 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, amount: 0.15 }}
@@ -107,7 +107,7 @@ const DecisionEstrategica = () => {
                                     Nueva Generación
                                 </motion.div>
 
-                                <h3 className="text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-slate-900 leading-[1.1] mb-5 tracking-tight">
+                                <h3 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-slate-900 leading-[1.1] mb-5 tracking-tight">
                                     Telefonía <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">IP / Virtual</span>
                                 </h3>
 

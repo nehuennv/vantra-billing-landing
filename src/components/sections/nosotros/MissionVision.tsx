@@ -18,9 +18,10 @@ interface StatementCardProps {
     icon: React.ElementType;
     features: string[];
     index: number;
+    decorativeText: string;
 }
 
-const StatementCard: React.FC<StatementCardProps> = ({ title, subtitle, content, icon: Icon, features, index }) => {
+const StatementCard: React.FC<StatementCardProps> = ({ title, subtitle, content, icon: Icon, features, index, decorativeText }) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const [localMousePos, setLocalMousePos] = useState({ x: 0, y: 0 });
     const [isHovered, setIsHovered] = useState(false);
@@ -67,10 +68,10 @@ const StatementCard: React.FC<StatementCardProps> = ({ title, subtitle, content,
                 }}
             />
 
-            <div className="relative z-10 p-8 md:p-14 lg:p-16 flex flex-col h-full">
+            <div className="relative z-10 p-6 sm:p-10 lg:p-16 flex flex-col h-full">
 
                 {/* Cabecera de la tarjeta */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
                     <div className="flex items-center gap-4">
                         <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-brand shadow-sm group-hover:bg-brand group-hover:text-white group-hover:scale-105 group-hover:rotate-3 transition-all duration-500">
                             <Icon size={32} strokeWidth={1.5} />
@@ -84,8 +85,8 @@ const StatementCard: React.FC<StatementCardProps> = ({ title, subtitle, content,
                             </h3>
                         </div>
                     </div>
-                    <div className="hidden md:flex text-slate-200 font-display text-7xl font-bold opacity-30 select-none">
-                        0{index + 1}
+                    <div className="hidden md:flex text-slate-200 font-display text-5xl lg:text-6xl font-black opacity-20 select-none tracking-tighter">
+                        {decorativeText}
                     </div>
                 </div>
 
@@ -146,20 +147,21 @@ const MissionVision = () => {
                                     ADN GlobalTech
                                 </Badge>
 
-                                <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
+                                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
                                     El norte de <br />
                                     nuestra <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">operación.</span>
                                 </h2>
 
-                                <p className="text-lg md:text-xl text-slate-600 leading-relaxed font-medium max-w-md mb-10">
+                                <p className="text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium max-w-md mb-10">
                                     No somos un proveedor transaccional. Construimos tecnología con un propósito claro: ser la base inquebrantable que sostiene el crecimiento de tu empresa.
                                 </p>
 
-                                <a href="#contacto" className="group inline-flex items-center gap-3 text-slate-900 font-bold hover:text-brand transition-colors">
-                                    Conocer a nuestro equipo
-                                    <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:border-brand transition-colors shadow-sm">
-                                        <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-                                    </div>
+                                <a
+                                    href="#contacto"
+                                    className="inline-flex items-center justify-center px-8 py-4 bg-brand text-white font-bold rounded-2xl shadow-lg shadow-brand/20 hover:bg-brand/90 hover:scale-[1.02] transition-all duration-300"
+                                >
+                                    Contactar ahora
+                                    <ArrowRight size={18} className="ml-2" strokeWidth={2.5} />
                                 </a>
                             </motion.div>
 
@@ -182,10 +184,11 @@ const MissionVision = () => {
                             index={0}
                             title="Misión"
                             subtitle="Lo que hacemos hoy"
+                            decorativeText="MISIÓN"
                             icon={Target}
                             features={['Ventajas Competitivas', 'Innovación Tecnológica', 'Soporte de Excelencia']}
                             content={
-                                <p className="text-2xl md:text-[2rem] text-slate-700 leading-snug font-medium">
+                                <p className="text-xl sm:text-2xl md:text-[2rem] text-slate-700 leading-snug font-medium">
                                     Desarrollar infraestructura, servicios y soluciones que otorguen ventajas competitivas reales. Priorizamos el <span className="text-brand font-bold bg-brand/5 px-2 py-1 rounded-lg">crecimiento continuo</span> de nuestros clientes a través de la innovación tecnológica y un soporte de excelencia.
                                 </p>
                             }
@@ -196,10 +199,11 @@ const MissionVision = () => {
                             index={1}
                             title="Visión"
                             subtitle="Hacia dónde vamos"
+                            decorativeText="VISIÓN"
                             icon={Eye}
                             features={['Estándar de Calidad', 'Confiabilidad Absoluta', 'Respaldo Tecnológico']}
                             content={
-                                <p className="text-2xl md:text-[2rem] text-slate-700 leading-snug font-medium">
+                                <p className="text-xl sm:text-2xl md:text-[2rem] text-slate-700 leading-snug font-medium">
                                     Posicionarnos como el <span className="text-cyan-500 font-bold bg-cyan-500/5 px-2 py-1 rounded-lg">estándar de calidad y servicio</span> en el mundo corporativo. Ser la empresa elegida por brindar absoluta confiabilidad, diferenciación en la gestión y respaldo tecnológico.
                                 </p>
                             }

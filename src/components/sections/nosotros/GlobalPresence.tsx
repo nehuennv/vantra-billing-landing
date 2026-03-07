@@ -14,7 +14,7 @@ const GlobalPresence = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
-                            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
                         >
                             Estamos donde tu <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">
@@ -28,7 +28,7 @@ const GlobalPresence = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: 0.1 }}
-                            className="text-lg md:text-xl text-slate-600 leading-relaxed font-medium max-w-lg"
+                            className="text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed font-medium max-w-lg"
                         >
                             Contamos con centros de negocio estratégicos para prestar un servicio rápido, eficaz y con amplia experiencia en despliegues internacionales.
                         </motion.p>
@@ -61,7 +61,7 @@ const GlobalPresence = () => {
                                 </div>
                             </div>
                             <div>
-                                <h3 className="text-4xl font-display font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">Argentina</h3>
+                                <h3 className="text-3xl sm:text-4xl font-display font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">Argentina</h3>
                                 <div className="inline-flex items-center gap-2">
                                     <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
                                     <p className="text-lg font-medium text-slate-300">Sede Central</p>
@@ -130,11 +130,11 @@ const GlobalPresence = () => {
                     transition={{ duration: 0.5, delay: 0.5 }}
                     className="flex justify-center"
                 >
-                    <div className="inline-flex items-center gap-4 px-8 py-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
+                    <div className="inline-flex items-center gap-4 px-6 py-3 sm:px-8 sm:py-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
                         <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                             <div className="w-3 h-3 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.5)]" />
                         </div>
-                        <span className="text-base font-semibold text-white tracking-wide">
+                        <span className="text-sm sm:text-base font-semibold text-white tracking-wide">
                             Brindamos servicios activos y cobertura en toda Latinoamérica y España.
                         </span>
                     </div>

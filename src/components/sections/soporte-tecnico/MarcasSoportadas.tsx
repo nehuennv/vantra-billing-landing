@@ -51,10 +51,10 @@ const MarcasSoportadas = () => {
                         <Badge delay={0} className="mb-6 bg-white shadow-sm border border-slate-200/60">
                             Compatibilidad Total
                         </Badge>
-                        <h3 className="text-3xl md:text-4xl font-display font-bold text-slate-900 leading-[1.15] mb-6">
+                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-slate-900 leading-[1.15] mb-6">
                             Soportamos las <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-sky-400">tecnologías líderes</span> del mercado.
                         </h3>
-                        <p className="text-slate-500 text-lg leading-relaxed">
+                        <p className="text-slate-500 text-base md:text-lg leading-relaxed">
                             Nuestros técnicos están capacitados para reparar, configurar y mantener el ecosistema de equipos de las marcas más reconocidas a nivel global.
                         </p>
                     </motion.div>
@@ -69,7 +69,7 @@ const MarcasSoportadas = () => {
                                 viewport={{ once: true, amount: 0.1 }}
                                 transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
                                 className={`
-                                    group flex flex-col bg-white border border-slate-200/60 rounded-3xl p-6 md:p-8 
+                                    group flex flex-col bg-white border border-slate-200/60 rounded-3xl p-4 sm:p-6 md:p-8 
                                     hover:border-brand/30 hover:shadow-[0_20px_40px_-15px_rgba(2,132,199,0.15)] 
                                     transition-all duration-300 ease-out relative overflow-hidden
                                     ${brand.featured ? 'sm:col-span-2 sm:flex-row sm:items-center sm:gap-6' : ''}

@@ -42,8 +42,8 @@ const TrustMarquee = () => {
                 className="relative w-full overflow-hidden"
             >
                 {/* === Fade Masks Premium === */}
-                <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-                <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
+                <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
+                <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
 
                 {/* === Riel Animado === */}
                 {/* Framer Motion mueve esto desde x:0% a x:-50%. Como el contenido está duplicado, el final es idéntico al inicio. */}

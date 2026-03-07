@@ -26,7 +26,7 @@ const HeroSection = ({ heroY, heroOpacity }: HeroSectionProps) => (
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6"
                     >
                         Velocidad que <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">
@@ -37,7 +37,7 @@ const HeroSection = ({ heroY, heroOpacity }: HeroSectionProps) => (
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-lg md:text-xl text-slate-600 leading-relaxed font-medium max-w-2xl mb-10"
+                        className="text-base md:text-xl text-slate-600 leading-relaxed font-medium max-w-2xl mb-10"
                     >
                         Redefinimos la conectividad corporativa con un backbone de fibra óptica diseñado para tolerancia a fallos cero, latencia ultra baja y un rendimiento absoluto en todo momento.
                     </motion.p>
@@ -59,7 +59,7 @@ const HeroSection = ({ heroY, heroOpacity }: HeroSectionProps) => (
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: 0.3 }}
-                    className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto md:h-[450px]"
+                    className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto h-[300px] md:h-[450px]"
                 >
                     <div className="absolute inset-0 bg-slate-100 rounded-3xl overflow-hidden border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] flex items-center justify-center group/hero bg-gradient-to-br from-slate-100 to-cyan-50/30">
                         <img

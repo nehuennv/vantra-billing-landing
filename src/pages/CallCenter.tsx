@@ -295,7 +295,7 @@ const CallCenter = () => {
                                     initial={{ opacity: 0, y: 15 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.1 }}
-                                    className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
                                 >
                                     El mejor <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">Call Center</span><br className="hidden lg:block" /> {''}
                                     para grandes volúmenes.
@@ -331,7 +331,7 @@ const CallCenter = () => {
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.6, delay: 0.3 }}
-                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto md:h-[450px]"
+                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto h-[300px] md:h-[450px]"
                             >
                                 <div className="absolute inset-0 bg-slate-100 rounded-3xl overflow-hidden border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] flex items-center justify-center group/hero">
                                     <img
@@ -347,7 +347,7 @@ const CallCenter = () => {
                 </section>
 
                 {/* ──────────── FLUID STORYTELLING LAYOUT (LIGHT MODE) ──────────── */}
-                <section className="relative py-20  ">
+                <section className="relative py-12 md:py-20  ">
                     <div className="max-w-6xl mx-auto px-6 relative z-10">
 
                         {/* ──────────── INTRO: PLATAFORMA INTEGRAL (CENTERED) ──────────── */}
@@ -362,7 +362,7 @@ const CallCenter = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.2, margin: "100px" }}
                                 transition={{ duration: 0.5, delay: 0.2 }}
-                                className="text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15] mb-6"
+                                className="text-3xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15] mb-6"
                             >
                                 Libertad y Flexibilidad
                             </motion.h2>
@@ -372,7 +372,7 @@ const CallCenter = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.2, margin: "100px" }}
                                 transition={{ duration: 0.5, delay: 0.3 }}
-                                className="text-slate-500 text-lg md:text-xl leading-relaxed font-normal mb-10"
+                                className="text-slate-500 text-base md:text-xl leading-relaxed font-normal mb-10"
                             >
                                 Experimente la libertad de operar su Call Center con total facilidad y sin hardware heredado. Instalación rápida, escalabilidad infinita y acceso remoto total desde cualquier lugar del mundo.
                             </motion.p>
@@ -403,14 +403,14 @@ const CallCenter = () => {
 
                         {/* ──────────── REST OF FEATURE GRID ──────────── */}
                         {featureSectionsData.map((s, i) => (
-                            <div key={s.label} className="relative min-h-[70vh] flex flex-col justify-center py-20 group/section">
+                            <div key={s.label} className="relative min-h-[50vh] lg:min-h-[70vh] flex flex-col justify-center py-12 lg:py-20 group/section">
 
-                                <div className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 lg:gap-24 relative z-10`}>
+                                <div className={`flex flex-col-reverse lg:flex-row${i % 2 === 0 ? '' : '-reverse'} items-center gap-10 lg:gap-24 relative z-10`}>
 
                                     {/* Abstract Visual Container */}
                                     <SpotlightCard
                                         spotlightColor={s.spotlightColor}
-                                        className={`w-full md:w-1/2 aspect-square relative flex items-center justify-center bg-white/40 border ${s.borderClass} rounded-[3rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] backdrop-blur-md group-hover/section:border-${s.colorClass.split('-')[1]}-400 group-hover/section:shadow-[0_30px_80px_-15px_${s.spotlightColor}] transition-all duration-700`}
+                                        className={`w-full md:w-1/2 aspect-square relative flex items-center justify-center bg-white/40 border ${s.borderClass} rounded-[2rem] sm:rounded-[3rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] backdrop-blur-md group-hover/section:border-${s.colorClass.split('-')[1]}-400 group-hover/section:shadow-[0_30px_80px_-15px_${s.spotlightColor}] transition-all duration-700`}
                                         initial={{ opacity: 0, scale: 0.95, filter: 'blur(5px)' }}
                                         whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                                         viewport={{ once: true, amount: 0.2, margin: "100px" }}
@@ -443,7 +443,7 @@ const CallCenter = () => {
                                             </span>
                                         </motion.div>
 
-                                        <h3 className="text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15]">
+                                        <h3 className="text-3xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15]">
                                             {s.title}
                                         </h3>
                                         <p className="text-slate-500 text-lg leading-relaxed font-normal">
@@ -475,7 +475,7 @@ const CallCenter = () => {
                 </section>
 
                 {/* ──────────── FLOATING CAPABILITIES GRID (LIGHT MODE) ──────────── */}
-                <section className="py-32 relative overflow-hidden">
+                <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -483,7 +483,7 @@ const CallCenter = () => {
                             viewport={{ once: true, amount: 0.2, margin: "100px" }}
                             className="text-center mb-20 relative"
                         >
-                            <h3 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight">
+                            <h3 className="text-2xl sm:text-3xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight">
                                 Arquitectura de <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">Alto Rendimiento</span>
                             </h3>
                             <p className="text-slate-500 mt-6 text-lg md:text-xl max-w-2xl mx-auto font-normal">
@@ -501,7 +501,7 @@ const CallCenter = () => {
                                     viewport={{ once: true, amount: 0.2, margin: "100px" }}
                                     transition={{ duration: 0.6, delay: idx * 0.1, ease: 'easeOut' }}
                                     whileHover={{ y: -6 }}
-                                    className="group/card relative bg-white/60 backdrop-blur-xl border border-sky-100 rounded-[2.5rem] shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_30px_60px_-12px_rgba(14,165,233,0.12)] hover:border-brand/50 p-10 lg:p-14 transition-all duration-500 cursor-default"
+                                    className="group/card relative bg-white/60 backdrop-blur-xl border border-sky-100 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_30px_60px_-12px_rgba(14,165,233,0.12)] hover:border-brand/50 p-6 sm:p-10 lg:p-14 transition-all duration-500 cursor-default"
                                 >
                                     {/* Subtler Hover glow effect behind content */}
                                     <div className="absolute inset-0 bg-gradient-to-br from-sky-50/50 via-white/20 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />

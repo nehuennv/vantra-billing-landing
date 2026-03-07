@@ -397,7 +397,7 @@ const Contacto = () => {
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6"
                     >
                         Estamos listos para <br className="hidden md:block" />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">
@@ -409,7 +409,7 @@ const Contacto = () => {
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="text-lg text-slate-600 leading-relaxed font-medium max-w-2xl mx-auto"
+                        className="text-base md:text-lg text-slate-600 leading-relaxed font-medium max-w-2xl mx-auto"
                     >
                         Seleccioná el motivo de tu consulta y te pondremos en contacto con nuestro equipo especializado.
                     </motion.p>
@@ -421,10 +421,10 @@ const Contacto = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <SpotlightCard className="w-full bg-white/70 backdrop-blur-2xl border border-white/50 rounded-[2.5rem] lg:rounded-[3rem] shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] overflow-hidden flex flex-col lg:flex-row relative z-20">
+                    <SpotlightCard className="w-full bg-white/70 backdrop-blur-2xl border border-white/50 rounded-[1.5rem] sm:rounded-[2.5rem] lg:rounded-[3rem] shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] overflow-hidden flex flex-col lg:flex-row relative z-20">
 
                         {/* LEFT COLUMN: SELECTOR & SERVICE INFO */}
-                        <aside className="w-full lg:w-5/12 p-8 md:p-12 lg:p-16 flex flex-col relative z-30 border-b lg:border-b-0 lg:border-r border-slate-200/50 bg-slate-50/50">
+                        <aside className="w-full lg:w-5/12 p-6 sm:p-10 lg:p-16 flex flex-col relative z-30 border-b lg:border-b-0 lg:border-r border-slate-200/50 bg-slate-50/50">
 
                             {/* CUSTOM ANIMATED SERVICE SELECTOR */}
                             <nav aria-label="Selector de servicio" className="relative w-full mb-8">
@@ -521,12 +521,12 @@ const Contacto = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -15 }}
                                     transition={{ duration: 0.3 }}
-                                    className="flex-1 flex flex-col bg-white/50 rounded-3xl p-6 border border-slate-100"
+                                    className="flex-1 flex flex-col bg-white/50 rounded-3xl p-5 sm:p-6 border border-slate-100"
                                 >
                                     <Badge delay={0.1} className="w-max mb-4">
                                         {selectedService.badgeText}
                                     </Badge>
-                                    <h2 className="text-2xl lg:text-3xl font-display font-bold text-slate-900 mb-3 leading-tight">
+                                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-display font-bold text-slate-900 mb-3 leading-tight">
                                         {selectedService.formTitle}
                                     </h2>
                                     <p className="text-slate-600 font-medium leading-relaxed">
@@ -538,9 +538,9 @@ const Contacto = () => {
 
                         {/* RIGHT COLUMN: DYNAMIC FORM */}
                         <section className="w-full lg:w-7/12 flex flex-col relative z-20 bg-white shadow-[-10px_0_30px_rgba(0,0,0,0.02)]">
-                            <div className="w-full h-full p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                            <div className="w-full h-full p-6 sm:p-10 lg:p-16 flex flex-col justify-center">
 
-                                <h3 className="text-xl font-bold text-slate-800 mb-8 border-b border-slate-100 pb-4">
+                                <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-8 border-b border-slate-100 pb-4">
                                     Completá tus datos
                                 </h3>
 
@@ -554,7 +554,7 @@ const Contacto = () => {
                                         className="w-full relative z-10"
                                     >
                                         <form onSubmit={handleFormSubmit} className="space-y-5">
-                                            <div className="flex flex-wrap gap-5">
+                                            <div className="flex flex-wrap gap-4 sm:gap-5">
                                                 {FORM_FIELDS[selectedServiceId].map((field) => {
                                                     const wClass = field.width === 'half' ? 'w-full sm:w-[calc(50%-10px)]' : 'w-full';
 
@@ -574,7 +574,7 @@ const Contacto = () => {
                                                                     rows={4}
                                                                     value={formState[field.id] || ''}
                                                                     onChange={handleFormChange}
-                                                                    className="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 focus:bg-white transition-all duration-300 resize-none font-medium"
+                                                                    className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 focus:bg-white transition-all duration-300 resize-none font-medium"
                                                                 ></textarea>
                                                             ) : field.type === 'select' ? (
                                                                 <div className="relative">
@@ -585,7 +585,7 @@ const Contacto = () => {
                                                                         required={field.required}
                                                                         value={formState[field.id] || ''}
                                                                         onChange={handleFormChange}
-                                                                        className="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 focus:bg-white transition-all duration-300 appearance-none font-medium cursor-pointer"
+                                                                        className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 focus:bg-white transition-all duration-300 appearance-none font-medium cursor-pointer"
                                                                     >
                                                                         <option value="" disabled>Seleccioná una opción...</option>
                                                                         {field.options?.map(opt => (
@@ -604,7 +604,7 @@ const Contacto = () => {
                                                                     placeholder={field.placeholder}
                                                                     value={formState[field.id] || ''}
                                                                     onChange={handleFormChange}
-                                                                    className="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 focus:bg-white transition-all duration-300 font-medium"
+                                                                    className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand/40 focus:bg-white transition-all duration-300 font-medium"
                                                                 />
                                                             )}
                                                         </div>

@@ -78,7 +78,7 @@ const CentralVirtual = () => {
                                     initial={{ opacity: 0, y: 15 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.1 }}
-                                    className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1] mb-6"
                                 >
                                     Central Telefónica Virtual: <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">Tu oficina donde vos estés.</span>
                                 </motion.h1>
@@ -113,7 +113,7 @@ const CentralVirtual = () => {
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.6, delay: 0.3 }}
-                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto md:h-[450px]"
+                                className="col-span-1 lg:col-span-5 relative w-full aspect-[4/3] md:aspect-auto h-[300px] md:h-[450px]"
                             >
                                 <div className="absolute inset-0 bg-slate-100 rounded-3xl overflow-hidden border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] flex items-center justify-center group/hero bg-gradient-to-br from-slate-100 to-sky-50">
                                     <img
@@ -132,7 +132,7 @@ const CentralVirtual = () => {
                 </section>
 
                 {/* ──────────── CONSOLIDATED BLOCK: ¿QUÉ ES? (Desafío Físico vs Solución Virtual) ──────────── */}
-                <section className="relative py-24 mb-10 w-full overflow-hidden">
+                <section className="relative py-16 md:py-24 mb-10 w-full overflow-hidden">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(14,165,233,0.03)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -144,7 +144,7 @@ const CentralVirtual = () => {
 
                                 {/* ── LEFT HALF: El Problema Físico (Dark) ── */}
                                 <motion.div
-                                    className="w-full lg:w-1/2 p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-slate-900 relative overflow-hidden"
+                                    className="w-full lg:w-1/2 p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-slate-900 relative overflow-hidden"
                                     initial={{ opacity: 0, x: -30 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true, amount: 0.15 }}
@@ -165,7 +165,7 @@ const CentralVirtual = () => {
                                             Telefonía Tradicional
                                         </motion.div>
 
-                                        <h3 className="text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-white leading-[1.1] mb-5 tracking-tight">
+                                        <h3 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-white leading-[1.1] mb-5 tracking-tight">
                                             Infraestructuras <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Rígidas y Costosas</span>
                                         </h3>
 
@@ -202,7 +202,7 @@ const CentralVirtual = () => {
 
                                 {/* ── RIGHT HALF: La Solución Cloud (Light) ── */}
                                 <motion.div
-                                    className="w-full lg:w-1/2 p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-gradient-to-br from-white via-sky-50/30 to-emerald-50/20 relative overflow-hidden"
+                                    className="w-full lg:w-1/2 p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col justify-center bg-gradient-to-br from-white via-sky-50/30 to-emerald-50/20 relative overflow-hidden"
                                     initial={{ opacity: 0, x: 30 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true, amount: 0.15 }}
@@ -222,7 +222,7 @@ const CentralVirtual = () => {
                                             Central Virtual
                                         </motion.div>
 
-                                        <h3 className="text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-slate-900 leading-[1.1] mb-5 tracking-tight">
+                                        <h3 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] font-display font-extrabold text-slate-900 leading-[1.1] mb-5 tracking-tight">
                                             Comunicaciones 100% <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 drop-shadow-sm">Cloud VoIP</span>
                                         </h3>
 
@@ -263,7 +263,7 @@ const CentralVirtual = () => {
                 </section>
 
                 {/* ──────────── Z-PATTERN ECOSYSTEM: FUNCIONES Y ARQUITECTURA ──────────── */}
-                <section className="relative py-20">
+                <section className="relative py-12 md:py-20">
                     <div className="max-w-6xl mx-auto px-6 relative z-10">
 
                         {[
@@ -318,7 +318,7 @@ const CentralVirtual = () => {
                         ].map((s, i) => (
                             <motion.div
                                 key={s.label}
-                                className="relative min-h-[70vh] flex flex-col justify-center py-20 group/section"
+                                className="relative min-h-[50vh] lg:min-h-[70vh] flex flex-col justify-center py-12 lg:py-20 group/section"
                                 initial="hidden"
                                 whileInView="rest"
                                 whileHover="hover"
@@ -329,7 +329,7 @@ const CentralVirtual = () => {
                                     hover: { opacity: 1 }
                                 }}
                             >
-                                <div className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 lg:gap-24 relative z-10`}>
+                                <div className={`flex flex-col-reverse lg:flex-row${i % 2 === 0 ? '' : '-reverse'} items-center gap-10 lg:gap-24 relative z-10`}>
 
                                     <motion.div
                                         className="w-full md:w-1/2 perspective-[1000px] will-change-transform"
@@ -376,7 +376,7 @@ const CentralVirtual = () => {
                                             </span>
                                         </motion.div>
 
-                                        <h3 className="text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15]">
+                                        <h3 className="text-3xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.15]">
                                             {s.title}
                                         </h3>
                                         <p className="text-slate-500 text-lg leading-relaxed font-normal">
@@ -408,7 +408,7 @@ const CentralVirtual = () => {
                 </section>
 
                 {/* ──────────── FUNCIONES AVANZADAS GRID (BENTO MINI) ──────────── */}
-                <section className="py-24 relative overflow-hidden ">
+                <section className="py-16 md:py-24 relative overflow-hidden ">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -416,7 +416,7 @@ const CentralVirtual = () => {
                             viewport={{ once: true, amount: 0.2, margin: "100px" }}
                             className="text-center mb-16 relative"
                         >
-                            <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
+                            <h3 className="text-2xl sm:text-3xl lg:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
                                 Funcionalidades <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500">Avanzadas Incluidas</span>
                             </h3>
                             <p className="mt-4 text-slate-500 text-lg max-w-2xl mx-auto">Herramientas de última generación para una gestión telefónica profesional, sin costos extras.</p>

@@ -238,8 +238,8 @@ const WhyUs = () => {
                         const MicroUI = pillar.UI;
 
                         // Cálculo para que cada tarjeta se fije un poquito más abajo que la anterior.
-                        // 120px base + 56px por cada tarjeta que quedó arriba.
-                        const stickyTop = `calc(12vh + ${index * 56}px)`;
+                        // Ajustado para móvil para evitar solapamiento excesivo.
+                        const stickyTop = `calc(8vh + ${index * 48}px)`;
 
                         return (
                             <motion.div
@@ -269,7 +269,7 @@ const WhyUs = () => {
                                     </div>
 
                                     {/* Cuerpo de la Tarjeta (Grid 2 columnas en Desktop) */}
-                                    <div className="p-6 md:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 min-h-[340px] items-center">
+                                    <div className="p-6 md:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 min-h-[300px] md:min-h-[340px] items-center">
 
                                         {/* Izquierda: Texto Principal */}
                                         <div className="md:col-span-7 flex flex-col">
@@ -285,7 +285,7 @@ const WhyUs = () => {
                                         </div>
 
                                         {/* Derecha: Sub-contenedor de Micro-UI Dinámica */}
-                                        <div className="md:col-span-5 flex items-center justify-center h-full min-h-[220px]">
+                                        <div className="md:col-span-5 flex items-center justify-center h-full min-h-[180px] md:min-h-[220px]">
                                             <div className="w-full max-w-sm h-full flex items-center justify-center">
                                                 <MicroUI />
                                             </div>

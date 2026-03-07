@@ -89,8 +89,8 @@ const InfrastructureGallery = () => {
                                 className={cn(
                                     "relative rounded-[2rem] overflow-hidden cursor-pointer border border-slate-200/60 bg-slate-900 transition-all duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
                                     isActive
-                                        ? "h-[400px] lg:h-auto lg:flex-[3.5] shadow-xl ring-1 ring-black/5"
-                                        : "h-[80px] lg:h-auto lg:flex-[1] shadow-sm hover:opacity-90"
+                                        ? "h-[380px] lg:h-auto lg:flex-[3.5] shadow-xl ring-1 ring-black/5"
+                                        : "h-[70px] lg:h-auto lg:flex-[1] shadow-sm hover:opacity-90"
                                 )}
                             >
                                 {/* Imagen de fondo (mutación visual vía CSS puro) */}
@@ -125,7 +125,7 @@ const InfrastructureGallery = () => {
                                         className={cn(
                                             "transition-all duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden w-full",
                                             isActive
-                                                ? "bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl md:max-w-md shadow-2xl opacity-100 translate-y-0"
+                                                ? "bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 rounded-2xl md:max-w-md shadow-2xl opacity-100 translate-y-0"
                                                 : "opacity-0 invisible h-0 absolute translate-y-8 pointer-events-none"
                                         )}
                                     >

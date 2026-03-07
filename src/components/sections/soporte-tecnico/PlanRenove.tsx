@@ -14,16 +14,16 @@ const PlanRenove = () => {
                     <div className="flex flex-col md:flex-row items-stretch w-full h-full">
 
                         {/* Columna Izquierda: Textos (justify-center para centrado vertical) */}
-                        <div className="p-10 md:p-14 w-full md:w-3/5 flex flex-col justify-center">
+                        <div className="p-6 sm:p-10 md:p-14 w-full md:w-3/5 flex flex-col justify-center">
                             <div className="self-start mb-6">
                                 <Badge delay={0}>Plan Renove Globaltech</Badge>
                             </div>
 
-                            <h3 className="text-3xl md:text-4xl font-display font-extrabold text-slate-900 mb-4 leading-tight">
+                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-slate-900 mb-4 leading-tight">
                                 No inviertas más en tecnología <span className="text-rose-500">obsoleta.</span>
                             </h3>
 
-                            <p className="text-slate-600 mb-8 text-lg font-medium leading-relaxed">
+                            <p className="text-slate-600 mb-8 text-base md:text-lg font-medium leading-relaxed">
                                 Si tu equipo no tiene arreglo o decidís no repararlo, te ofrecemos una <strong className="text-slate-900">bonificación exclusiva</strong> en la migración a nuestra Central Virtual Cloud o a la plataforma IZZIchat.
                             </p>
 
@@ -60,7 +60,7 @@ const PlanRenove = () => {
                                 <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 border border-white/10 shadow-xl">
                                     <TrendingUp size={40} className="text-white drop-shadow-lg" />
                                 </div>
-                                <h4 className="text-white text-3xl font-display font-bold mb-3 tracking-tight">
+                                <h4 className="text-white text-2xl sm:text-3xl font-display font-bold mb-3 tracking-tight">
                                     Bonificación 100%
                                 </h4>
                                 <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-[250px]">

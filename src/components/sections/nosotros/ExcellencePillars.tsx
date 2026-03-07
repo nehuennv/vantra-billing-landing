@@ -52,7 +52,6 @@ const ExcellencePillars = () => {
     return (
         <section className="py-32 relative overflow-hidden ">
             {/* Background Decorative Elements */}
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
             <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -66,7 +65,7 @@ const ExcellencePillars = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-slate-900 tracking-tight leading-[1.05] mb-8"
+                        className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-display font-bold text-slate-900 tracking-tight leading-[1.05] mb-8"
                     >
                         Los pilares de nuestro <br className="hidden md:block" />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-cyan-500 to-brand bg-[length:200%_auto] animate-gradient-x underline-offset-8 decoration-brand/20">
@@ -78,7 +77,7 @@ const ExcellencePillars = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2, duration: 0.8 }}
-                        className="text-lg text-slate-500 font-medium max-w-2xl"
+                        className="text-base md:text-lg text-slate-500 font-medium max-w-2xl"
                     >
                         Combinamos rigor técnico, innovación constante y un compromiso inquebrantable con el éxito de cada cliente.
                     </motion.p>
@@ -92,7 +91,7 @@ const ExcellencePillars = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="w-full lg:w-7/12 h-[500px] md:h-[650px] relative"
+                        className="w-full lg:w-7/12 h-[350px] sm:h-[500px] md:h-[650px] relative"
                     >
                         <AnimatePresence mode="wait">
                             <motion.div
@@ -127,7 +126,7 @@ const ExcellencePillars = () => {
                                         ease: [0.16, 1, 0.3, 1]
                                     }}
                                     onClick={() => setActivePillar(pillar.id)}
-                                    className={`relative cursor-pointer rounded-[2rem] p-6 lg:p-8 transition-all duration-500 group overflow-hidden ${isActive
+                                    className={`relative cursor-pointer rounded-[2rem] p-5 sm:p-6 lg:p-8 transition-all duration-500 group overflow-hidden ${isActive
                                         ? 'bg-slate-50 shadow-sm'
                                         : 'hover:bg-slate-50/50'
                                         }`}
@@ -167,7 +166,7 @@ const ExcellencePillars = () => {
                                         </motion.div>
 
                                         <div className="pt-1 flex-1">
-                                            <h3 className={`text-xl lg:text-2xl font-bold mb-2 transition-colors duration-500 ${isActive ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-700'
+                                            <h3 className={`text-lg sm:text-xl lg:text-2xl font-bold mb-2 transition-colors duration-500 ${isActive ? 'text-slate-900' : 'text-slate-500 group-hover:text-slate-700'
                                                 }`}>
                                                 {pillar.title}
                                             </h3>
